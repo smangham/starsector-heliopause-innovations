@@ -19,6 +19,11 @@ import java.util.List;
  * Convenience functions for campaign-level ghost things
  */
 public class GhostUtil {
+    /**
+     * Generates ghost captains.
+     *
+     * @return A captain with the ghost image and skills.
+     */
     public static PersonAPI getGhostCaptain() {
         PersonAPI person = Global.getFactory().createPerson();
         person.setName(new FullName("Unknown", "", FullName.Gender.ANY));

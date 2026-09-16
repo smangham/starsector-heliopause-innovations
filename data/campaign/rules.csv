@@ -336,10 +336,12 @@ A ping on your communications officer's terminal indicates the approximate locat
 tstHPMissionHolidayDev,DialogOptionSelected,$option == tstHPMissionHolidayDev,"$missionId = tstHP_mHoliday
 Call $mHub accept $missionId",>> Accepted mission,cutCommLink:Close the comm link,1
 # ---------------- Stage 2: Collect Cryopatients  ----------------,,,,,,
-,PickGreeting,"$global.tstHP_mHoliday_stage_COLLECT_CRYO
+tstHPMissionHolidayCryoGreet,PickGreeting,"$global.tstHP_mHoliday_stage_COLLECT_CRYO
 $market.id == nomios
-$postId == executive",,,,
-,,,,,,
+$postId == executive",,,""" """,tstHPMissionHolidayCryo1:Take a shuttle down
+tstHPMissionHolidayCryo1,DialogOptionSelected,$option == tstHPMissionHolidayCryo1,,"""Nomios' port issues you your landing authority, and you join the wave of shuttles heading down to collect your new passengers. Your descent is accompanied by the frequent soft pings of the shuttle's IF/F system registering weapons locks, as you pass through the arcs of Nomios' extensive defence batteries. Another, louder chime signals your pilot to break from the flock, and your shuttle heads towards a surface-level docking bay as the rest descend into an industrial ravine.
+
+Within, your reception is marginally warmer. Functionaries in crisp, slate-grey suits direct you towards $name's office. Though no overt security is visible, grey figures occupy many of the side doorways and passages - the lines of their tailoring hinting, subtly, of armoured bodysuits and holsters beneath. The door to $name's Even in the executive suites, $HisOrHer window """,,
 # ---------------- Stage 3: Reach Black Hole  ----------------,,,,,,
 ,,,,,,
 ,,,,,,
