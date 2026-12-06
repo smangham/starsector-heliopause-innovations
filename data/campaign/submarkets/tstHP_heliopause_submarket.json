@@ -13,16 +13,17 @@
         }
     },
     "ships": {
-
         "ships_only": true,
         "utility": {
             "per_size": 15
         },
         "static": [
+            "tstHP_guide_Exploration",
             "tstHP_pinnacle_Exploration",
-            "tstHP_holiday_Exploration"
+            "tstHP_holiday_Exploration",
+            "berserker_Assault",
         ],
-        "cull_fraction": 0.5
+        # "cull_fraction": 0.5
     },
     "generic_message": "You cannot trade this with %s"
 }

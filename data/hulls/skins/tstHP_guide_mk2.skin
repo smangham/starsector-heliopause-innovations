@@ -1,0 +1,20 @@
+{
+    "baseHullId":"tstHP_guide",
+    "skinHullId":"tstHP_guide_mk2",
+    "hullName":"Guide Mk 2",
+    "descriptionPrefix":"The prototype upgrade of the Guide takes account of the gradual depletion of Explorarium assets across the sector since the design was first developed. The carelessness expenditure of drones, born of the original designers' confidence in Domain's imminent return, has been replaced by a focus on managed decline.",
+	"tags":["restricted", "no_dealer", "codex_unlockable", "always_recoverable"],
+    "removeBuiltInWings":["tstHP_derelict_picket_drone_wing"],
+    "builtInWings": [
+        "tstHP_derelict_warden_drone_wing",
+        "tstHP_derelict_defender_drone_wing"
+    ],
+    "spriteName":"graphics/toaster/hp/ships/guide/guide_mk2.png",
+    "baseValueMult":1.1,
+    "systemId":"tstHP_drone_reinforcement",
+    "builtInMods":["tstHP_guide_mk2_hullmod"]
+}
+
+
+
+

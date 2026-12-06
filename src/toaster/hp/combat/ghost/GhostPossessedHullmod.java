@@ -278,41 +278,27 @@ public class GhostPossessedHullmod extends BaseHullMod {
     }
 
     public static int getBaseSwarmSize(HullSize size) {
-        switch (size) {
-            case CAPITAL_SHIP:
-                return 100;
-            case CRUISER:
-                return 60;
-            case DESTROYER:
-                return 40;
-            case FRIGATE:
-                return 20;
-            case FIGHTER:
-                return 50;
-            case DEFAULT:
-                return 20;
-            default:
-                return 20;
-        }
+        return switch (size) {
+            case CAPITAL_SHIP -> 100;
+            case CRUISER -> 60;
+            case DESTROYER -> 40;
+            case FRIGATE -> 20;
+            case FIGHTER -> 50;
+            case DEFAULT -> 20;
+            default -> 20;
+        };
     }
 
     public static float getBaseSwarmRespawnRateMult(HullSize size) {
-        switch (size) {
-            case CAPITAL_SHIP:
-                return 5f;
-            case CRUISER:
-                return 3f;
-            case DESTROYER:
-                return 2f;
-            case FRIGATE:
-                return 1f;
-            case FIGHTER:
-                return 0f;
-            case DEFAULT:
-                return 0f;
-            default:
-                return 0f;
-        }
+        return switch (size) {
+            case CAPITAL_SHIP -> 5f;
+            case CRUISER -> 3f;
+            case DESTROYER -> 2f;
+            case FRIGATE -> 1f;
+            case FIGHTER -> 0f;
+            case DEFAULT -> 0f;
+            default -> 0f;
+        };
     }
 
     public String getDescriptionParam(int index, HullSize hullSize) {

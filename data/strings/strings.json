@@ -42,6 +42,13 @@
     },
     "campaignHelp":{
     },
+    "tstHP_heliopause":{
+        "select_sellable_ok": "Confirm",
+        "select_sellable_cancel": "Cancel",
+        "select_sellable_message": "Select items to turn in",
+        "select_sellable_result": "If you turn in the selected items, you will receive a %s bounty, progress the %s event by %s, and improve your standing with {{name}} by %s points.",
+        "gate_add_failed": "You already know of all gates within the sector."
+    },
     "tstHP_heliopause_event":{
         "name": "Heliopause Innovations R&D",
         "stage_MISSIONS_name": "Sensor Enhancements",
@@ -63,6 +70,22 @@
     "tstHP_stasis_projector_mk1":{
         "floating_text": "Accelerated time",
     },
+    "tstHP_teleoperated_hullmod": {
+        "personality_title": "Personality: Variable",
+        "personality_description": "Captains tend to be less conservative with teleoperated ships under their control, due to the lack of personal risk. A teleoperated ship behaves one step more aggressive than the captain of the ship it is assigned to.",
+        "info_teleoperated_by": "Operated by",
+        "info_unapplicable_reason": "Can only be installed on Domain drones",
+        "info_no_teleoperator": "You do not have any ships with a Teleoperations Suite in your fleet. This ship cannot be deployed."
+    },
+    "tstHP_drone_overdrive": {
+        "info_ready": "READY",
+        "info_out_of_range": "OUT OF RANGE",
+        "info_no_target": "NO TARGET",
+        "hit_text": "Systems overdriven",
+    },
+    "tstHP_drone_reinforcement": {
+        "hit_text": "Systems reinforced",
+    },
     "tstHP_storm_dampner":{
         "cr_event": "Resisted hyperspace storm damage.",
         "resisted_message": "{{ship}} loses {{cr}} CR resisting storm damage."
@@ -77,11 +100,54 @@
         "stage_COMPLETED_desc": "Received safety updates to the Pinnacle Mk 1.",
         "target_reason": "Derelict Pinnacle prototype",
     },
+    "tstHP_mGuide":{
+        "name": "Lost and Found",
+        "stage_TRAVEL_desc": "Travel to the system the hyperwave ping was detected in.",
+        "stage_FIND_desc": "Explore the system to find the missing survey mothership.",
+        "stage_FIGHT_desc": "Investigate the hyperspace disturbance.",
+        "stage_RETURN_desc": "Return to {{market}} and speak to {{person}}.",
+        "stage_RETURN_market": "You need to return the prototype to {{person}} here.",
+        "stage_COMPLETED_desc": "Received prototype Guide Mk 2.",
+        "target_reason": "Missing Domain survey mothership",
+    },
     "tstHP_chronosleeper_hullmod":{
-        "capacity": "This ship has the capacity to hold %s crew in stasis."
+        "capacity": "This ship has the capacity to hold %s crew in stasis.",
+    },
+    "tstHP_explorarium_transponder_hullmod": {
+        "description_parameter_0": "survey probes",
+    },
+    "tstHP_guide_mk2_hullmod": {
+        "description_parameter_0": "survey ships",
     },
     "abilityCommon":{
         "range": "*2000 units = 1 map grid cell",
         "slow": "*A fleet is considered slow-moving at a burn level of half that of its slowest ship.",
     },
+    "tstHP_possessed_test":{
+        "flagship_name": "ISS Pride of Opis",
+        "fleet_player": "Charter of Opis Survey Expedition",
+        "fleet_enemy": "Drifting Hulks",
+        "briefing_item_1": "Escape the mysterious derelicts.",
+    },
+    "tstHP_pinnacle_test":{
+        "flagship_name": "ISS Pride of Opis",
+        "fleet_player": "Charter of Opis Survey Expedition",
+        "fleet_enemy": "Tri-Tachyon Special Acquisitions Team",
+        "faction_player": "independent",
+        "faction_enemy": "tritachyon",
+        "briefing_item_1": "Drive off the Tri-Tachyon fleet.",
+    },
+    "tstHP_guide_test":{
+        "flagship_name": "HPS Pleiades",
+        "fleet_player": "Heliopause Innovations Salvage Fleet",
+        "fleet_enemy": "Hegemony Technology Inspectors",
+        "briefing_item_1": "Defeat the flagship of the Hegemony inspection fleet.",
+        "briefing_item_2": "The HPS Pleiades must survive.",
+    },
+    "tstHP_possessed_showcase":{
+        "flagship_name": "Kappa-Theta-Chi-4-7",
+        "fleet_player": "Assorted Enemies of Humanity",
+        "fleet_enemy": "Some Unlucky Bastard",
+        "briefing_item_1": "Have fun!",
+    }
 }

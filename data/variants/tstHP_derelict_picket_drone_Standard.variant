@@ -1,0 +1,20 @@
+{
+    "displayName": "Drone",
+    "fluxCapacitors": 0,
+    "fluxVents": 3,
+    "goalVariant": false,
+    "hullId": "tstHP_derelict_picket_drone",
+    "hullMods": [],
+    "permaMods": [],
+    "quality": 0,
+    "variantId": "tstHP_derelict_picket_drone_Standard",
+    "weaponGroups": [{
+        "autofire": true,
+        "mode": "LINKED",
+        "weapons": {
+            "WS 001": "vulcan",
+            "WS 002": "vulcan",
+            "WS 003": "vulcan"
+        }
+    }]
+}

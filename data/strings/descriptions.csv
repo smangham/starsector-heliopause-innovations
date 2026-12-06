@@ -5,7 +5,7 @@ tstHP_heliopause_faction,FACTION,"A survey-oriented megacorporation mostly servi
 
 Though in theory well-placed to capitalise on the Collapse, the expiry of their Explorarium cryptokeys led to a series of disastrous encounters with survey drones that cost the corporation much of its fleet assets and prototypes. Every cycle of conflict and contraction in the sector has further winnowed their holdings.
 
-In the modern sector, the corporation is a hardscrabble curiosity, a combination exotic shipmaker/data broker. Some believe it is a 'feeder' for Tri-Tachyon, luring in idealists with dreams of exploration and burning them out until they compromise their morals and leave for better pay. Others assume its origin as a Domain public-private partnership means it must be feeding data back to Hegemony Intelligence. The corporation itself claims to be too focused on day-to-day survival to involve itself in sector politics."
+In the modern sector, the corporation is a hardscrabble curiosity, a combination exotic shipmaker/data broker. Some believe it is a 'feeder' for Tri-Tachyon, luring in idealists with dreams of exploration and burning them out until they compromise their morals and leave for better pay. Others assume its origin as a Domain public-private partnership means it must be supplying data to Hegemony Intelligence. The corporation itself claims to be too focused on day-to-day survival to involve itself in sector politics."
 
 # ================================ SHIPS ================================
 tstHP_pinnacle,SHIP,"A licensed modification of the Apogee-class, the Pinnacle acts as a lightning rod that protects exploration fleets from hyperspace storm strikes by attracting then intercepting them with ablative drones.
@@ -21,6 +21,15 @@ Frontier surveys routinely involve long travel times for large crews. As traditi
 
 The difficulty of maintaining a stable timeflow against the spacetime distortions associated with hyperspace travel means that the technology scales poorly, and the Holiday is the smallest technically viable vessel. Development became economically unviable post-Collapse and only a few early models survive."
 tstHP_pinnacle_drone,SHIP,"A simplistic design in contrast to their parent vessel, ablative drones are little more than an armour plate with an engine attached, and a basic shield generator to protect against disruption by charged particle bursts. Despite their sturdy construction, they are not expected to survive deployment in a storm."
+tstHP_guide,SHIP,"An unlicensed post-Collapse modification of the Atlas-class, the Guide is a specialised salvage vessel for decommissioning Explorarium survey probes.
+
+After the expiry of their Domain-issued cryptokeys post-Collapse, Heliopause Innovations was desperately in need of ways to safely approach and decommission automated fleets. The Guide was their solution, a modified Atlas with high-bandwidth comms relays capable of overwhelming the antiquated IF/F subprocessors of an Explorarium probe with barrage of transponder codes scraped from derelict drones, allowing the crew to safely approach and disable the probe's defenders - or to suborn their control systems to the Guide.
+
+The ship is rarely seen in the core worlds. Whilst tele-operated drones do not technically violate Domain prohibitions on automated ships, the Hegemony nevertheless disapproves. The notable similarities between the Guide and common patterns of armed Atlas used by the sector's pirate groups also raise questions about where Heliopause obtained the transponder-spoofing routines used by the Guide, and what they might have traded for them.",
+tstHP_derelict_picket_drone,SHIP,"A standard Explorarium defence drone, fabricated by a salvaged probe nanoforge. The Picket is designed for point defence, with a battery of vulcan cannons capable of shredding inbound micrometeors - or missiles. Its robust construction provides a secondary defense, as a physical shield against inbound fire.",
+tstHP_derelict_sentry_drone,SHIP,"A standard Explorarium defence drone, fabricated by a salvaged probe nanoforge. The Sentry is mounted with racks of explosives nominally intended to break up small asteroids, but equally effective against fighter craft. Its robust construction provides a secondary defense, as a physical shield against inbound fire.",
+tstHP_derelict_defender_drone,SHIP,"A standard Explorarium defence drone, fabricated by a salvaged probe nanoforge. The Defender is designed for point defence, with spars mounting small calibre weapons and ammunition feeders that allow it to intercept debris, though they serve just as well against missiles and shielded frigates. Its robust construction provides a secondary defense, as a physical shield against inbound fire.",
+tstHP_derelict_warden_drone,SHIP,"A standard Explorarium defence drone, fabricated by a salvaged probe nanoforge. The Warden is designed for point defence, with comparatively heavy weaponry for breaking up larger cometary bodies that threaten its host, as well as any frigates that might too. Its robust construction provides a secondary defense, as a physical shield against inbound fire.",
 tstHP_possessed_tarsus,SHIP,"Many ships are lost in hyperspace throughout the sector, thanks to conflict, malfunction, or disaster. In rare cases, some have been sighted once again, but with unusual self-perpetuating electromagnetic phenomena in their flux conduits. Theories have been suggested based on the effects of long exposure to hyperspace outside of the stable lower-dimensional space imposed by a drive bubble, but with few observations they have largely been written off.
 
 Sometimes referred to as 'ghost' ships, these derelict vessels are comparatively slow and unwieldy, as they lack conventional propulsion and appear to drift on hyperspatial currents. In combat, they are substantially tougher than their hulls might suggest. Only sufficient damage to comprehensively shatter their multiply-redundant flux grids appears to stop the associated electromagnetic activity."
@@ -37,13 +46,16 @@ tstHP_attractor_field,SHIP_SYSTEM,"Projects a field capable of attracting both h
 Using esoteric high-energy physics and an array of sub-AI compute cores, the ship forms a local sink in at least seven different fields. Litigation over the precise number was not yet settled by the time of the Collapse.",Special,Projects a field that attracts projectiles.,,"Redirects projectiles within {{1600}} units towards the ship by {{120}} degrees per second, and slows them by {{33%}} per second."
 tstHP_attractor_field_mk1,SHIP_SYSTEM,"Projects a field capable of attracting both hyperspace storm strikes and high-energy projectiles whilst partially phasing the ship.
 
-Using esoteric high-energy physics and an array of sub-AI compute cores, the ship forms a local sink in at least seven different fields. Litigation over the precise number was not yet settled by the time of the Collapse.
+Using esoteric high-energy physics and an array of sub-AI compute cores, the ship forms a local sink in at least seven different fields. Litigation over the precise number marketed was not yet settled by the time of the Collapse.
 
 This prototype version uses a shallow displacement into P-Space to evade attracted strikes, instead of intercepting them with drones. This feature was removed from the production model due to persistent safety concerns.",Special,"Phases the ship whilst projecting a field that attracts projectiles.",,"Redirects projectiles within {{1600}} units towards the ship by {{120}} degrees per second, and slows them by {{33%}} per second. The ship is phased during the system's activation."
 tstHP_stasis_projector,SHIP_SYSTEM,"Freezes a ship in place, rendering it immune to damage.
 
 ""Apparently the maths 'came to them in a dream'. They know you don't sleep in there. My bet's they got an AI core stashed somewhere.""
 - Overheard, Heliopause Innovations R&D",Special,"Freezes a ship in place, rendering it immune to damage.",,"The target ship reduces time rate by {{95%}} and damage by {{100%}} for {{3}} seconds."
+tstHP_drone_overdrive,SHIP_SYSTEM,"Overdrives an Explorarium drone's systems, significantly boosting performance.
+
+Built to withstand centuries of travel and weather the extreme conditions of space without modern shielding, Explorarium drones have generous tolerances and multiply redundant systems. Enabling these backup systems in parallel can dramatically improve performance, though the state cannot last long as the drone rapidly overheats.",Special,"Overcharges an Explorarium drone's systems, significantly boosting performance.",,"The target ship burns forward for {{3}} seconds, then for {{3}} seconds increases rate of fire by {{100%}} and reduces ballistic weapon flux costs by {{50%}}. If the target is destroyed whilst overdriven, its explosion is {{100%}} larger."
 tstHP_stasis_projector_mk1,SHIP_SYSTEM,"Freezes a ship in place, rendering it immune to damage. If the ship is friendly, when stasis wears off it experiences a burst of accelerated time.
 
 ""Apparently the maths 'came to them in a dream'. They know you don't sleep in there. My bet's they got an AI core stashed somewhere.""
@@ -82,3 +94,7 @@ tstHP_mPinnacle_stage_FIND,CUSTOM,"Search for the lost prototype near the coordi
 tstHP_mPinnacle_stage_FIGHT,CUSTOM,"Engage the lost prototype.",,,,
 tstHP_mPinnacle_stage_RECOVER,CUSTOM,"Recover the wreck of the prototype ship.",,,,
 tstHP_mPinnacle_stage_RETURN,CUSTOM,"Return to {{market}} and deliver the prototype ship to {{person}}.",{{person}},,,
+tstHP_mGuide_stage_TRAVEL,CUSTOM,"Head to {{system}} where the hyperwave signal was recorded.",{{system}},,,
+tstHP_mGuide_stage_FIND,CUSTOM,"Search the system for the missing Domain survey mothership.",Domain survey mothership,,,
+tstHP_mGuide_stage_FIGHT,CUSTOM,"Investigate the hyperspace disruption.",,,,
+tstHP_mGuide_stage_RETURN,CUSTOM,"Return to {{market}} and deliver your findings to {{person}}.",{{person}},,,

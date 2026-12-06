@@ -7,4 +7,5 @@ public class Weapons {
     public static String GHOST_THUNDERBOLT = "tstHP_ghost_thunderbolt";
     public static String GHOST_THUNDERBOLT_MINELAYER = "tstHP_ghost_thunderbolt_minelayer";
     public static String GHOST_STATIC = "tstHP_ghost_static";
+    public static String COMM_ARRAY = "tstHP_comm_array";
 }

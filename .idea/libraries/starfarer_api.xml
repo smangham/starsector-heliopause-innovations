@@ -19,6 +19,7 @@
       <root url="jar://$PROJECT_DIR$/../../starsector-core/txw2-3.0.2.jar!/" />
       <root url="jar://$PROJECT_DIR$/../../starsector-core/webp-imageio-0.1.6.jar!/" />
       <root url="jar://$PROJECT_DIR$/../../starsector-core/xstream-1.4.10.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../! PatchLib !-1.1.2/jars/PatchLibAPI.jar!/" />
     </CLASSES>
     <JAVADOC>
       <root url="https://starsectorcommunityapidocs.github.io/CommunityApiDocs/" />
@@ -26,6 +27,7 @@
     <SOURCES>
       <root url="jar://$PROJECT_DIR$/../../starsector-core/jaxb-api-2.4.0-b180830.0359-sources.jar!/" />
       <root url="jar://$PROJECT_DIR$/../../starsector-core/starfarer.api.zip!/" />
+      <root url="jar://$PROJECT_DIR$/../! PatchLib !-1.1.2/jars/PatchLibAPI.jar!/" />
     </SOURCES>
   </library>
 </component>

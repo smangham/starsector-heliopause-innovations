@@ -1,0 +1,46 @@
+{
+    "displayName": "Exploration",
+    "fluxCapacitors": 25,
+    "fluxVents": 50,
+    "goalVariant": true,
+    "hullId": "tstHP_guide",
+    "hullMods": [
+        "targetingunit",
+        "expanded_deck_crew",
+    ],
+    "wings": [
+        "broadsword_wing",
+        "gladius_wing",
+        "gladius_wing"
+    ],
+    "quality": 0.0,
+    "variantId": "tstHP_guide_Exploration",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "vulcan",
+                "WS 002": "vulcan",
+                "WS 010": "vulcan",
+                "WS 011": "vulcan"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 012": "hurricane",
+                "WS 013": "hurricane"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 008": "gauss"
+            }
+        }
+
+    ]
+}

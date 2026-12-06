@@ -1,0 +1,39 @@
+{
+    "displayName": "Von Neumann",
+    "fluxCapacitors": 5,
+    "fluxVents": 10,
+    "goalVariant": true,
+    "hullId": "tstHP_derelict_probe",
+    "quality": 0,
+    "variantId": "tstHP_derelict_probe_VN",
+    "hullMods": [
+        "dedicated_targeting_core",
+        "magazines",
+        "autorepair",
+        "ballistic_rangefinder"
+    ],
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 000": "miningblaster"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "mininglaser"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 002": "vulcan",
+                "WS 003": "vulcan"
+            }
+        }
+    ]
+}

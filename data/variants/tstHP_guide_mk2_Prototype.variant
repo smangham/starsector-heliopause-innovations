@@ -1,0 +1,41 @@
+{
+    "displayName": "Prototype",
+    "fluxCapacitors": 35,
+    "fluxVents": 50,
+    "goalVariant": true,
+    "hullId": "tstHP_guide_mk2",
+    "hullMods": [
+        "targetingunit",
+        "expanded_deck_crew",
+    ],
+    "quality": 0.0,
+    "variantId": "tstHP_guide_mk2_Prototype",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "vulcan",
+                "WS 002": "vulcan",
+                "WS 010": "vulcan",
+                "WS 011": "vulcan"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 012": "hurricane",
+                "WS 013": "hurricane"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 008": "gauss"
+            }
+        }
+
+    ]
+}

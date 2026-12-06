@@ -1,38 +1,20 @@
 package toaster.hp.hullmods;
 
-import com.fs.starfarer.api.EveryFrameScript;
-import com.fs.starfarer.api.GameState;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
-import com.fs.starfarer.api.campaign.CampaignUIAPI;
-import com.fs.starfarer.api.campaign.CargoStackAPI;
 import com.fs.starfarer.api.campaign.FleetDataAPI;
-import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.econ.MonthlyReport;
 import com.fs.starfarer.api.campaign.listeners.EconomyTickListener;
-import com.fs.starfarer.api.campaign.rules.MemoryAPI;
-import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
-import com.fs.starfarer.api.characters.SkillSpecAPI;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.fleet.FleetMemberType;
-import com.fs.starfarer.api.fleet.MutableFleetStatsAPI;
 import com.fs.starfarer.api.impl.campaign.shared.SharedData;
 import com.fs.starfarer.api.impl.combat.CRPluginImpl;
-import com.fs.starfarer.api.loading.HullModSpecAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import com.fs.starfarer.api.util.DynamicStatsAPI;
-import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
-import com.fs.starfarer.campaign.fleet.FleetData;
-import com.fs.starfarer.prototype.Utils;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import toaster.hp.campaign.ids.HullMods;
-import toaster.hp.campaign.ids.MutableStats;
-import toaster.hp.campaign.ids.Tags;
+import toaster.hp.campaign.ids.HPTags;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,10 +30,10 @@ public class ChronoSleeper extends BaseHullMod {
     public static final float CREW_SALARY_REDUCTION = 0.95f;
     ///  The reduction in slaary of crew in chronostasis.
 
-    public static final String TAG = Tags.CHRONOSLEEPER;
+    public static final String TAG = HPTags.CHRONOSLEEPER;
     /// The tag for a ship with chronosleep facilities.
 
-    public static final String MEMORY_KEY = "$"+Tags.CHRONOSLEEPER;
+    public static final String MEMORY_KEY = "$"+ HPTags.CHRONOSLEEPER;
     ///  The memory key used to store whether or not there are active chronosleepers.
 
     public static final float DAYS_PER_CHECK = 1f;
@@ -66,7 +48,7 @@ public class ChronoSleeper extends BaseHullMod {
      * @param fleet The fleet to check the ships for
      * @return The list, if any, of ships with a tagged hullmod.
      */
-    public static List<FleetMemberAPI> getShipsWithHullmod(FleetDataAPI fleet) {
+    public static List<FleetMemberAPI> getFleetMembersWithHullmod(FleetDataAPI fleet) {
         ArrayList<FleetMemberAPI> members = new ArrayList<>();
         for (FleetMemberAPI member : fleet.getMembersListCopy()) {
             if (member.getType() != FleetMemberType.SHIP) continue;
@@ -133,10 +115,12 @@ public class ChronoSleeper extends BaseHullMod {
     }
 
     /**
-     * @param index
-     * @param hullSize
-     * @param ship
-     * @return
+     * Handles showing the crew salary reduction in the tooltip.
+     *
+     * @param index Which index in the description string.
+     * @param hullSize The size of the ship the hullmod is being installed on.
+     * @param ship The ship the hullmod is being installed on.
+     * @return The parameter value.
      */
     @Override
     public String getDescriptionParam(int index, ShipAPI.HullSize hullSize, ShipAPI ship) {
@@ -188,7 +172,7 @@ public class ChronoSleeper extends BaseHullMod {
             MonthlyReport.FDNode discountNode = report.getNode(crewNode, ID);
 
             this.availableBerths = 0;
-            for (FleetMemberAPI member : getShipsWithHullmod(playerFleet.getFleetData())) {
+            for (FleetMemberAPI member : getFleetMembersWithHullmod(playerFleet.getFleetData())) {
                 if (member.isMothballed()) continue;
                 this.availableBerths += getChronoSleepCapacity(member);
             }
@@ -227,7 +211,7 @@ public class ChronoSleeper extends BaseHullMod {
                     ""+(int) (CREW_SALARY_REDUCTION * 100)+"%"
             );
 
-            List<FleetMemberAPI> fleetMembers = getShipsWithHullmod(Global.getSector().getPlayerFleet().getFleetData());
+            List<FleetMemberAPI> fleetMembers = getFleetMembersWithHullmod(Global.getSector().getPlayerFleet().getFleetData());
             if (!fleetMembers.isEmpty()) {
                 tooltip.addPara("You have the following ships with chronostasis facilities:", 0f);
                 tooltip.addShipList(

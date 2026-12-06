@@ -13,7 +13,7 @@
 	"displayNameIsOrAre":"is",
 	"logo":"graphics/toaster/hp/factions/heliopause.png",
 	"crest":"graphics/toaster/hp/factions/heliopause_crest.png",
-	"shipNamePrefix":"ISS",
+	"shipNamePrefix":"HIS",
 	"shipNameSources":{
 		"GREEK":4,
 		"CELTIC":2,

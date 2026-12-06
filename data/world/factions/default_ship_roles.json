@@ -1,6 +1,7 @@
 {
     "utility":{
         "tstHP_pinnacle_Exploration":2,
+        "tstHP_guide_Exploration": 1,
     },
     "combatSmall":{
         "tstHP_possessed_shepherd_Default":1,

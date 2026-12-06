@@ -34,7 +34,7 @@ import toaster.hp.campaign.ids.People;
 
 
 /**
- *
+ * Event which tracks the PC's contribution of data to Heliopause Industries
  */
 public class HeliopauseEventIntel extends BaseEventIntel implements FleetEventListener,
         CharacterStatsRefreshListener,
@@ -71,7 +71,8 @@ public class HeliopauseEventIntel extends BaseEventIntel implements FleetEventLi
         /// Unlocks missions for Heliopause
         STORMCALLER,
         /// Ability to use the Pinnacle to generate storms.
-        MAX             /// The maximum value.
+        MAX
+        /// The maximum value.
     }
 
     /**

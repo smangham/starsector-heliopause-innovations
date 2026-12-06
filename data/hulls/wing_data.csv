@@ -3,3 +3,7 @@ id,variant,tags,tier,rarity,fleet pts,op cost,formation,range,attackRunRange,att
 # See https://starsector.fandom.com/wiki/Wing_data.csv_Overview
 tstHP_pinnacle_drone_wing,tstHP_pinnacle_drone_Standard,"stay_in_front_of_ship, drone, med, auto_fighter, ind, no_drop, no_sell",0,,5,0,DIAMOND,0,0,0,3,SUPPORT,Drone,5,1500,,,,,,,,,,,,,18
 # tstHP_ghost_swarm_wing,tstHP_ghost_swarm_Hostile,"no_drop, no_sell, swarm_fighter, codex_unlockable",0,,6,10,BOX,100000,700,,1,FIGHTER,Swarm,20,20000,,,,,,,,,,,,,30
+tstHP_derelict_picket_drone_wing,tstHP_derelict_picket_drone_Standard,"stay_in_front_of_ship, drone, med, auto_fighter, ind, no_drop, no_sell",0,,3,0,DIAMOND,1000,0,0,1,SUPPORT,Drone,20,10000,,,,,,,,,,,,,19
+tstHP_derelict_sentry_drone_wing,tstHP_derelict_sentry_drone_Standard,"stay_in_front_of_ship, drone, med, auto_fighter, ind, no_drop, no_sell",0,,3,0,DIAMOND,1000,0,0,1,SUPPORT,Drone,20,10000,,,,,,,,,,,,,20
+tstHP_derelict_defender_drone_wing,tstHP_derelict_defender_drone_Standard,"stay_in_front_of_ship, drone, med, auto_fighter, ind, no_drop, no_sell",0,,3,0,DIAMOND,1000,0,0,1,SUPPORT,Drone,20,10000,,,,,,,,,,,,,20
+tstHP_derelict_warden_drone_wing,tstHP_derelict_warden_drone_Standard,"stay_in_front_of_ship, drone, med, auto_fighter, ind, no_drop, no_sell",0,,3,0,DIAMOND,1000,0,0,1,SUPPORT,Drone,20,10000,,,,,,,,,,,,,20

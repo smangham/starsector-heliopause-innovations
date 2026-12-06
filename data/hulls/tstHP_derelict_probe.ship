@@ -1,0 +1,209 @@
+{
+    "hullName": "Domain Probe",
+    "hullId": "tstHP_derelict_probe",
+    "hullSize": "CRUISER",
+    "style": "LOW_TECH",
+    "spriteName": "graphics/toaster/hp/ships/banana_of_doom/domain_probe.png",
+    "height": 386,
+    "width": 145,
+    "center": [
+        72.5, 193
+    ],
+    "collisionRadius": 195,
+    "coversColor": "",
+    "shieldCenter": [
+        0, 0
+    ],
+    "shieldRadius": 210,
+    "viewOffset": 0,
+    "builtInWings": [
+        "tstHP_derelict_picket_drone_wing",
+        "tstHP_derelict_sentry_drone_wing",
+        "tstHP_derelict_sentry_drone_wing"
+    ],
+    "builtInMods": [
+        "automated",
+        "rugged"
+    ],
+    "weaponSlots": [
+        {
+            "id": "WS 000",
+            "size": "MEDIUM",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 160,
+            "angle": 30,
+            "locations": [
+                      51,     16.5
+            ]
+        },
+        {
+            "id": "WS 001",
+            "size": "SMALL",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 90,
+            "angle": 0,
+            "locations": [
+                     102,     -7.5
+            ]
+        },
+        {
+            "id": "WS 002",
+            "size": "SMALL",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 160,
+            "angle": -45,
+            "locations": [
+                    55.5,    -36.5
+            ]
+        },
+        {
+            "id": "WS 003",
+            "size": "SMALL",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 180,
+            "angle": 90,
+            "locations": [
+                      17,     36.5
+            ]
+        },
+        {
+            "id": "LB 000",
+            "size": "SMALL",
+            "type": "LAUNCH_BAY",
+            "mount": "HIDDEN",
+            "arc": 45,
+            "angle": 90,
+            "locations": [
+                   -95.5,       26,
+                   -95.5,        9
+            ]
+        },
+        {
+            "id": "LB 001",
+            "size": "SMALL",
+            "type": "LAUNCH_BAY",
+            "mount": "HIDDEN",
+            "arc": -90,
+            "angle": 45,
+            "locations": [
+                     -68,    -28.5,
+                     -68,    -26.5
+            ]
+        },
+        {
+            "id": "LB 002",
+            "size": "SMALL",
+            "type": "LAUNCH_BAY",
+            "mount": "HIDDEN",
+            "arc": -90,
+            "angle": 45,
+            "locations": [
+                     1.5,    -32.5,
+                     1.5,    -30.5
+            ]
+        }
+    ],
+    "engineSlots": [
+        {
+            "location": [
+                -192.5, 15
+            ],
+            "length": 42,
+            "width": 15.5,
+            "angle": 180,
+            "contrailSize": 64,
+            "style": "LOW_TECH"
+        },
+        {
+            "location": [
+                -192, -22.5
+            ],
+            "length": 42,
+            "width": 42,
+            "angle": 180,
+            "contrailSize": 64,
+            "style": "LOW_TECH"
+        }
+    ],
+    "bounds": [
+             191,       -8,
+           164.5,        0,
+           135.5,      1.5,
+             111,        8,
+            82.5,        9,
+        
+            79.5,       20,
+              64,     33.5,
+            38.5,     37.5,
+            32.5,       38,
+            21.5,       57,
+        
+             5.5,       69,
+           -16.5,     70.5,
+           -39.5,       71,
+           -43.5,       54,
+             -59,       50,
+        
+             -71,       62,
+           -78.5,       65,
+           -83.5,       59,
+           -83.5,     50.5,
+           -94.5,     52.5,
+        
+           -95.5,       69,
+            -126,       66,
+          -129.5,     45.5,
+          -140.5,       46,
+          -150.5,       43,
+        
+          -155.5,       36,
+          -177.5,       35,
+          -190.5,     29.5,
+          -191.5,      -43,
+          -185.5,      -47,
+        
+          -169.5,      -47,
+          -168.5,      -61,
+          -157.5,    -60.5,
+          -144.5,      -56,
+          -143.5,    -44.5,
+        
+          -139.5,      -49,
+          -117.5,      -50,
+          -116.5,      -54,
+          -107.5,      -62,
+           -86.5,      -62,
+        
+           -79.5,      -55,
+             -79,      -48,
+           -27.5,      -48,
+           -27.5,      -66,
+             3.5,      -71,
+        
+             8.5,      -62,
+            16.5,      -62,
+            18.5,      -70,
+            27.5,      -70,
+              31,      -69,
+        
+            35.5,      -54,
+            44.5,      -54,
+            46.5,      -45,
+              61,      -45,
+            67.5,      -38,
+        
+              68,      -31,
+              87,    -28.5,
+             101,    -21.5,
+             105,    -18.5,
+           116.5,    -17.5,
+        
+             127,    -14.5,
+           169.5,      -13
+    # 62 points total.
+    ]
+}

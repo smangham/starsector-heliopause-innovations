@@ -22,7 +22,7 @@ import toaster.hp.campaign.ids.ShipSystems;
  * @author Toaster modified.
  */
 public class StasisProjector extends BaseShipSystemScript {
-    public static final String ID = ShipSystems.STASIS_FIELD;
+    private static final String ID = ShipSystems.STASIS_FIELD;
 
 	public static Object KEY_TARGET = new Object();
 

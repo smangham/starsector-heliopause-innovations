@@ -17,7 +17,7 @@ import com.fs.starfarer.api.loading.HullModSpecAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import org.jetbrains.annotations.Nullable;
 import toaster.hp.campaign.ids.HullMods;
-import toaster.hp.campaign.ids.Tags;
+import toaster.hp.campaign.ids.HPTags;
 
 /**
  * Hullmod script for Storm Dampner
@@ -27,9 +27,9 @@ import toaster.hp.campaign.ids.Tags;
 public class StormDampner implements HullModEffect {
     public static final String ID = HullMods.STORM_DAMPNER;
     /// The game ID for this hullmod.
-    public static final String KEY = "$" + Tags.STORM_DAMPNER;
+    public static final String KEY = "$" + HPTags.STORM_DAMPNER;
     /// The memory key for a fleet with a storm dampner.
-    public static final String TAG = Tags.STORM_DAMPNER;
+    public static final String TAG = HPTags.STORM_DAMPNER;
     /// The tag for a ship with a storm dampner.
 
     /**

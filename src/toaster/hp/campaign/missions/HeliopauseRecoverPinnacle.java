@@ -42,7 +42,8 @@ import toaster.hp.campaign.ids.Missions;
  * Mission to recover the prototype Pinnacle.
  */
 public class HeliopauseRecoverPinnacle extends HubMissionWithTriggers {
-    public static final String ID = Missions.HELIOPAUSE_RECOVER_PINNACLE;
+    private static final String ID = Missions.HELIOPAUSE_RECOVER_PINNACLE;
+    private static final Logger log =  Logger.getLogger(HeliopauseRecoverPinnacle.class);
 
     public static class PinnacleFIDConfig implements FleetInteractionDialogPluginImpl.FIDConfigGen {
         public FleetInteractionDialogPluginImpl.FIDConfig createConfig() {
@@ -310,16 +311,9 @@ public class HeliopauseRecoverPinnacle extends HubMissionWithTriggers {
         return super.callAction(action, ruleId, dialog, params, memoryMap);
     }
 
-    /**
-     * Adds a description for the current stage to an info box in the intel window.
-     *
-     * @param info   The description box.
-     * @param width  The height of the description box.
-     * @param height The height of the description box.
-     */
     @Override
-    public void addDescriptionForCurrentStage(TooltipMakerAPI info, float width, float height) {
-        addDescriptionForNonEndStage(info, width, height);
+    public String getStageDescriptionText() {
+        return getSubstitutedText(Global.getSettings().getString(ID, getStageKey((Stage) getCurrentStage()) + "_desc"));
     }
 
     /**
@@ -334,12 +328,10 @@ public class HeliopauseRecoverPinnacle extends HubMissionWithTriggers {
     @Override
     public void addDescriptionForNonEndStage(TooltipMakerAPI info, float width, float height) {
         float opad = 10f;
-
-        String description = Global.getSettings().getString(ID, getStageKey((Stage) this.currentStage) + "_desc");
-        info.addPara(getSubstitutedText(description), opad);
+        info.addPara(getStageDescriptionText(), opad);
 
         if (STAGE_HAS_MARKET_DESCRIPTION.contains((Stage) this.currentStage)) {
-            description = Global.getSettings().getString(ID, "stage_" + currentStage.toString() + "_market");
+            String description = Global.getSettings().getString(ID, "stage_" + currentStage.toString() + "_market");
             addStandardMarketDesc(getSubstitutedText(description), this.getPerson().getMarket(), info, opad);
         }
     }
@@ -354,8 +346,6 @@ public class HeliopauseRecoverPinnacle extends HubMissionWithTriggers {
      */
     @Override
     public boolean addNextStepText(TooltipMakerAPI info, Color tc, float pad) {
-        if (this.currentStage == null) return false;
-
         Description desc = Global.getSettings().getDescription(
                 getStageId((Stage) this.currentStage), Description.Type.CUSTOM
         );

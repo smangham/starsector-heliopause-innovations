@@ -1,0 +1,20 @@
+{
+    "displayName": "Teleoperated",
+    "fluxCapacitors": 0,
+    "fluxVents": 3,
+    "goalVariant": true,
+    "hullId": "picket",
+    "hullMods": [],
+    "permaMods": ["tstHP_teleoperated_hullmod"],
+    "quality": 0,
+    "variantId": "derelict_picket_Teleoperated",
+    "weaponGroups": [{
+        "autofire": true,
+        "mode": "LINKED",
+        "weapons": {
+            "WS 001": "vulcan",
+            "WS 002": "vulcan",
+            "WS 003": "vulcan"
+        }
+    }]
+}

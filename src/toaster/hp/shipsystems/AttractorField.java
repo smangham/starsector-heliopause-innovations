@@ -14,8 +14,7 @@ import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicRender;
 import org.hyperlib.HyperLibColours;
 import toaster.hp.campaign.ids.ShipSystems;
-import toaster.hp.campaign.ids.Tags;
-import toaster.hp.campaign.ids.Weapons;
+import toaster.hp.campaign.ids.HPTags;
 
 import java.awt.*;
 
@@ -141,7 +140,7 @@ public class AttractorField extends BaseShipSystemScript {
         this.durationRemaining = glowWhirlFadeIn + glowWhirlFull + glowWhirlFadeOut;
         this.glowParticleSprite = Global.getSettings().getSprite(ShipSystems.ATTRACTOR_FIELD, GLOW_PARTICLE_SPRITE_KEY);
         for (WeaponAPI weapon : this.ship.getAllWeapons()) {
-            if (weapon.getSpec().hasTag(Tags.CHARGED_SYSTEM)) this.weapon = weapon;
+            if (weapon.getSpec().hasTag(HPTags.CHARGED_SYSTEM)) this.weapon = weapon;
         }
     }
 

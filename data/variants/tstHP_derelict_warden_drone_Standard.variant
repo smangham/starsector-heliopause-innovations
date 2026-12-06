@@ -1,0 +1,23 @@
+{
+    "displayName": "Drone",
+    "fluxCapacitors": 8,
+    "fluxVents": 10,
+    "goalVariant": true,
+    "hullId": "tstHP_derelict_warden_drone",
+    "variantId": "tstHP_derelict_warden_drone_Standard",
+    "hullMods": [],
+    "permaMods": [],
+    "sMods": [],
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS 001": "shredder"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS 002": "lightag"}
+        }
+    ]
+}

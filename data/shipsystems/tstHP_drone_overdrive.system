@@ -1,0 +1,25 @@
+{
+	"id":"tstHP_drone_overdrive",
+	"type":"STAT_MOD",
+	"aiType":"CUSTOM",
+	"aiScript":"toaster.hp.shipsystems.DroneOverdriveAI",
+	
+	"runScriptWhileIdle":false,
+	"canUseWhileRightClickSystemOn":true,
+	
+	"statsScript":"toaster.hp.shipsystems.DroneOverdriveScript",
+	
+	"useSound":"energy_lash_activate",
+	"outOfUsesSound":"gun_out_of_ammo",
+	
+	"aiHints":{
+		"threatRange":1500,
+		"threatAmount":2,
+		"threatAngle":0,
+		"threatArc":360,
+	}
+}
+
+
+
+

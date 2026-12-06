@@ -6,7 +6,7 @@ import java.awt.Color;
 
 import com.fs.starfarer.api.util.*;
 import org.hyperlib.combat.graphics.HyperspaceTiledSpriteSamplers;
-import org.magiclib.graphics.WarpingTiledSpriteRendererUtil;
+import org.magiclib.util.graphics.WarpingTiledSpriteRendererUtil;
 import org.hyperlib.util.ScalingFlickerUtil;
 import org.lwjgl.util.vector.Vector2f;
 

@@ -2,12 +2,7 @@ package toaster.hp;
 
 import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
-import com.thoughtworks.xstream.XStream;
-import org.hyperlib.campaign.terrain.HyperLibHyperspaceTerrainPlugin;
-import com.fs.starfarer.api.impl.campaign.terrain.HyperspaceTerrainPlugin;
-import com.fs.starfarer.api.util.Misc;
-import org.hyperlib.campaign.terrain.hyperspace.ApplyStormStrikesHandler;
-import toaster.hp.campaign.terrain.hyperspace.StormDampnerApplyStormStrikesPlugin;
+import toaster.hp.campaign.HeliopauseCampaignPlugin;
 import toaster.hp.world.SectorGen;
 
 /**
@@ -19,14 +14,7 @@ public class ToasterHeliopauseInnovationsModPlugin extends BaseModPlugin {
      */
     public static void setUp() {
         new SectorGen().generate(Global.getSector());
-        HyperspaceTerrainPlugin hyper = Misc.getHyperspaceTerrainPlugin();
-        Global.getLogger(ToasterHeliopauseInnovationsModPlugin.class).info(
-                "setUp: HyperspaceTerrainPlugin class is " + hyper.getClass().getName()
-        );
-        if (hyper instanceof HyperLibHyperspaceTerrainPlugin hyperlib_subclass) {
-            Global.getLogger(ToasterHeliopauseInnovationsModPlugin.class).info("setUp: Plugin correct, registering handlers");
-            ApplyStormStrikesHandler.registerStormStrikesPlugin(new StormDampnerApplyStormStrikesPlugin());
-        }
+        Global.getSector().registerPlugin(new HeliopauseCampaignPlugin());
     }
 
 

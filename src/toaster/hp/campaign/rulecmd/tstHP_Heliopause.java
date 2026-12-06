@@ -1,15 +1,18 @@
 package toaster.hp.campaign.rulecmd;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
+import com.fs.starfarer.UIColors;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
+import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.impl.campaign.CoreReputationPlugin;
+import com.fs.starfarer.api.impl.campaign.GateEntityPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Items;
 import com.fs.starfarer.api.impl.campaign.ids.Strings;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
+import com.fs.starfarer.api.impl.campaign.intel.misc.GateIntel;
 import com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.impl.campaign.rulecmd.FireBest;
@@ -19,6 +22,8 @@ import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.campaign.rules.MemKeys;
 import org.apache.log4j.Logger;
+import org.jetbrains.annotations.Nullable;
+import org.magiclib.util.MagicCampaign;
 import toaster.hp.campaign.ids.Events;
 import toaster.hp.campaign.intel.events.HeliopauseEventFactorBulk;
 import toaster.hp.campaign.intel.events.HeliopauseEventFactorUnique;
@@ -30,26 +35,36 @@ import toaster.hp.campaign.intel.events.HeliopauseEventIntel;
  * <p>
  * Usage: tstHP_Heliopause <action> <parameters>
  */
+@SuppressWarnings("unused")
 public class tstHP_Heliopause extends BaseCommandPlugin {
-    public static final String ID = "tstHP_Heliopause";
+    private static final String ID = "tstHP_heliopause";
+    private static final Logger log = Logger.getLogger(tstHP_Heliopause.class);
 
-    public static final float VALUE_TO_REP_MULT = 0.0001f;
+    protected static final float VALUE_TO_REP_MULT = 0.0001f;
     /// So a 50k value hyperspace topology = 5 rep
-    public static final float VALUE_TO_PROGRESS_MULT = 0.0005f;
+    protected static final float VALUE_TO_PROGRESS_MULT = 0.0005f;
     /// So a 50k value hyperspace topology = 25 progress
 
-    public static final String ADD_DATA = "addData";
-    /// Command for adding one-off data donations
-    public static final String CAN_SELL_DATA = "canSellData";
-    /// Command to see if the player can bulk sell data
-    public static final String SELL_DATA = "sellData";
-    /// Command to actually bulk-sell data
-    public static final String NEXT_RULE = "toasterHPCEOSoldData";
-    /// The rule triggered once the sell window shuts
-    public static final String BOUNTY_TAG = "$bountyValue";
-    /// The tag used to store the value of items sold
+    protected static final String SELECT_SELLABLE_OK = Global.getSettings().getString(ID, "select_sellable_ok");
+    protected static final String SELECT_SELLABLE_CANCEL = Global.getSettings().getString(ID, "select_sellable_cancel");
+    protected static final String SELECT_SELLABLE_MESSAGE = Global.getSettings().getString(ID, "select_sellable_message");
+    protected static final String SELECT_SELLABLE_RESULT = Global.getSettings().getString(ID, "select_sellable_result");
+    protected static final String GATE_ADD_FAILED = Global.getSettings().getString(ID, "gate_add_failed");
 
-//    protected static final Logger log = Global.getLogger(tstHP_Heliopause.class);
+    protected static final String ADD_DATA = "addData";
+    /// Command for adding one-off data donations
+    protected static final String CAN_SELL_DATA = "canSellData";
+    /// Command to see if the player can bulk sell data
+    protected static final String SELL_DATA = "sellData";
+    /// Command to actually bulk-sell data
+    protected static final String NEXT_RULE = "toasterHPCEOSoldData";
+    /// The rule triggered once the sell window shuts
+    protected static final String BOUNTY_TAG = "$bountyValue";
+    /// The tag used to store the value of items sold
+    protected static final String ADD_GATE_INTEL = "addGateIntel";
+    /// Adds an intel item for a new gate
+    protected static final String CAN_ADD_GATE_INTEL = "canAddGateIntel";
+    /// Checks to see if there's any gates the player doesn't know about yet
 
     protected CampaignFleetAPI playerFleet;
     protected SectorEntityToken entity;
@@ -63,6 +78,8 @@ public class tstHP_Heliopause extends BaseCommandPlugin {
     protected Map<String, MemoryAPI> memoryMap;
     protected PersonAPI person;
     protected FactionAPI personFaction;
+
+    protected static ArrayList<SectorEntityToken> foundGates = null;
 
     /**
      * Called when "tstHP_Heliopause" is encountered in rules.csv.
@@ -107,12 +124,51 @@ public class tstHP_Heliopause extends BaseCommandPlugin {
             case CAN_SELL_DATA:
                 return playerHasSellableItems();
 
+            case CAN_ADD_GATE_INTEL:
+                return findNewGate() != null;
+
+            case ADD_GATE_INTEL:
+                SectorEntityToken gateEntity = findNewGate();
+                if (gateEntity == null) {
+                    dialog.getTextPanel().addPara(GATE_ADD_FAILED, Misc.getHighlightColor());
+                    return false;
+
+                } else {
+                    Global.getSector().getIntelManager().addIntelToTextPanel(
+                            new GateIntel(gateEntity), dialog.getTextPanel()
+                    );
+                    return true;
+                }
+
             default:
                 this.textPanel.addPara(
                         "ERROR: Command '" + params.get(0).getString(memoryMap) + "' is not valid."
                 );
         }
         return false;
+    }
+
+    /**
+     * Finds a gate in an unexplored procgen system they player doesn't yet know about.
+     *
+     * @return The gate, or null if there are no gates to find.
+     */
+    @Nullable protected SectorEntityToken findNewGate() {
+        ArrayList<SectorEntityToken> listGatesFound = new ArrayList<>();
+        for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(GateIntel.class)) {
+            listGatesFound.add(((GateIntel)intel).getGate());
+        }
+
+        SectorEntityToken gateEntity;
+        for (StarSystemAPI system: Global.getSector().getStarSystems()) {
+            if (!system.isEnteredByPlayer()) continue;
+            if (!system.isProcgen()) continue;
+            if (!system.getEntitiesWithTag(Tags.GATE).isEmpty()) {
+                gateEntity = system.getEntitiesWithTag(Tags.GATE).get(0);
+                if (!listGatesFound.contains(gateEntity)) return gateEntity;
+            }
+        }
+        return null;
     }
 
     /**
@@ -123,7 +179,7 @@ public class tstHP_Heliopause extends BaseCommandPlugin {
 
         final float width = 310f;
         dialog.showCargoPickerDialog(
-                "Select items to turn in", "Confirm", "Cancel", true, width, copy,
+                SELECT_SELLABLE_MESSAGE, SELECT_SELLABLE_OK, SELECT_SELLABLE_CANCEL, true, width, copy,
                 new CargoPickerListener() {
                     public void pickedCargo(CargoAPI cargo) {
                         if (cargo.isEmpty()) {
@@ -194,9 +250,7 @@ public class tstHP_Heliopause extends BaseCommandPlugin {
                         panel.setParaFontDefault();
                         panel.addImage(personFaction.getLogo(), width * 1f, 3f);
                         panel.addPara(
-                                "If you turn in the selected items, you will receive a %s bounty, " +
-                                        "progress the %s event by %s, " +
-                                        "and improve your standing with " + personFaction.getDisplayName() + " by %s points.",
+                                SELECT_SELLABLE_RESULT.replace("{{name}}", personFaction.getDisplayName()),
                                 opad * 1f, Misc.getHighlightColor(),
                                 Misc.getWithDGS(bounty) + Strings.C,
                                 Global.getSettings().getString(Events.HELIOPAUSE, "name"),
@@ -225,9 +279,7 @@ public class tstHP_Heliopause extends BaseCommandPlugin {
      */
     protected boolean playerHasSellableItems() {
         int stacks = 0;
-//        log.info(ID+" - stacks: " + getSellableItems().getStacksCopy());
         for (CargoStackAPI stack : getSellableItems().getStacksCopy()) {
-//            log.info(ID+" - stack: " + stack.getDisplayName() +", size: " + stack.getSize()+", total: "+stacks);
             stacks += (int) stack.getSize();
         }
         return stacks > 0;

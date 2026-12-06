@@ -10,7 +10,7 @@ import com.fs.starfarer.api.util.IntervalUtil;
 import org.hyperlib.HyperLibColours;
 import org.hyperlib.HyperLibTags;
 import org.hyperlib.combat.graphics.HyperspaceTiledSpriteSamplers;
-import org.magiclib.combat.MagicPointSampler;
+import org.magiclib_fork.combat.MagicPointSampler;
 import org.magiclib.util.MagicRender;
 import org.magiclib.util.MagicUI;
 import toaster.hp.GhostUtil;
@@ -19,7 +19,7 @@ import org.lazywizard.lazylib.MathUtils;
 import org.lwjgl.util.vector.Vector2f;
 import toaster.hp.campaign.ids.HullMods;
 import toaster.hp.campaign.ids.MutableStats;
-import toaster.hp.campaign.ids.Tags;
+import toaster.hp.campaign.ids.HPTags;
 import toaster.hp.campaign.ids.Weapons;
 import toaster.hp.combat.ghost.GhostMoteAIScript;
 
@@ -229,6 +229,9 @@ public class GhostPossessed extends BaseHullMod {
 
         // Always breaks, can't be recovered
         stats.getDynamic().getMod(Stats.INDIVIDUAL_SHIP_RECOVERY_MOD).modifyFlat(id, -1000f);
+
+        //
+
     }
 
     /**
@@ -306,9 +309,9 @@ public class GhostPossessed extends BaseHullMod {
         tags.addAll(ship.getHullSpec().getTags());
         tags.addAll(ship.getVariant().getTags());
 
-        this.spawnMotes = !tags.contains(Tags.POSSESSED_NO_PASSIVE_MOTES);
+        this.spawnMotes = !tags.contains(HPTags.POSSESSED_NO_PASSIVE_MOTES);
 
-        if (!tags.contains(Tags.POSSESSED_KEEP_STATS)) {
+        if (!tags.contains(HPTags.POSSESSED_KEEP_STATS)) {
             ship.setRenderEngines(false);
             ship.setDoNotRenderVentingAnimation(true);
         } else {
@@ -325,6 +328,7 @@ public class GhostPossessed extends BaseHullMod {
 
 //        Global.getLogger(GhostPossessed.class).info("Ship: " + ship + ", arc exclusion radius: " + arcExclusionRadius);
 
+        // Set the charget weapons to 0
         this.charge = 1f;
         for (WeaponAPI weapon : GhostUtil.getChargedWeapons(ship)) {
             AmmoTrackerAPI ammoTracker = weapon.getAmmoTracker();
@@ -522,6 +526,7 @@ public class GhostPossessed extends BaseHullMod {
                             ship.getVelocity()
                     );
                     mote.setWeaponSpec(weaponId);
+                    mote.setDestroyedExplosionColorOverride(HyperLibColours.DEEP_HYPERSPACE_STRIKE);
                     GhostPossessed.associateMote(ship, mote, 0f);
                 }
             }

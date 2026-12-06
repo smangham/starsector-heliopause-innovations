@@ -1,7 +1,7 @@
 package org.hyperlib.combat.graphics;
 
 import com.fs.starfarer.api.graphics.SpriteAPI;
-import org.magiclib.graphics.MagicTiledSpriteSampler;
+import org.magiclib.util.graphics.MagicTiledSpriteSampler;
 
 /**
  * Samplers for the various tiled sprites.

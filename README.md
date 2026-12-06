@@ -1,6 +1,6 @@
 ![Faction Banner](images/heliopause_banner.png)
 # Heliopause Innovations
-`v0.1.1` for Starsector `0.98a-RC8`, made using Wisp's [IntelliJ Mod Template].
+`v0.2.0` for Starsector `0.98.5a-RC7`, made using Wisp's [IntelliJ Mod Template].
 
 ## Description
 

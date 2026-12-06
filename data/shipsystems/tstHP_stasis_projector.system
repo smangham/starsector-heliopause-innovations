@@ -2,9 +2,9 @@
 	"id":"tstHP_stasis_projector",
 	"type":"STAT_MOD",
     "aiType":"CUSTOM",
+
     "aiScript":"toaster.hp.shipsystems.StasisProjectorAI",
-	
-	"statsScript":"toaster.hp.shipsystems.StasisProjector",
+    "statsScript":"toaster.hp.shipsystems.StasisProjector",
 
 	"runScriptWhileIdle":true, # unapply() never gets called
 		

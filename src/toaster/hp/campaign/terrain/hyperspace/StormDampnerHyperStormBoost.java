@@ -1,13 +1,9 @@
 package toaster.hp.campaign.terrain.hyperspace;
 
-
 import java.awt.Color;
-
 import com.fs.starfarer.api.impl.campaign.terrain.HyperspaceTerrainPlugin;
-import org.hyperlib.campaign.terrain.HyperLibHyperspaceTerrainPlugin;
 import org.lazywizard.lazylib.MathUtils;
 import org.lwjgl.util.vector.Vector2f;
-
 import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
@@ -26,7 +22,7 @@ public class StormDampnerHyperStormBoost implements EveryFrameScript {
     protected CampaignFleetAPI fleet;
     protected float elapsed;
     protected float angle;
-    protected HyperLibHyperspaceTerrainPlugin.CellStateTracker cell;
+    protected HyperspaceTerrainPlugin.CellStateTracker cell;
 
     /**
      * Applies a boost in the direction of the storm blast.
@@ -44,8 +40,8 @@ public class StormDampnerHyperStormBoost implements EveryFrameScript {
 //		DURATION_SECONDS = 2f;
 //		STORM_SPEED_BURST = Global.getSettings().getSpeedPerBurnLevel() * 50f;
 
-        if (Misc.getHyperspaceTerrain().getPlugin() instanceof HyperLibHyperspaceTerrainPlugin) {
-            HyperLibHyperspaceTerrainPlugin hyper = (HyperLibHyperspaceTerrainPlugin) Misc.getHyperspaceTerrain().getPlugin();
+        if (Misc.getHyperspaceTerrain().getPlugin() instanceof HyperspaceTerrainPlugin) {
+            HyperspaceTerrainPlugin hyper = (HyperspaceTerrainPlugin) Misc.getHyperspaceTerrain().getPlugin();
 
             // Get the location of the cell that caused this strike
             float x = hyper.getEntity().getLocation().x;
@@ -133,10 +129,7 @@ public class StormDampnerHyperStormBoost implements EveryFrameScript {
     public boolean isDone() {
         return elapsed >= DURATION_SECONDS || !fleet.isInHyperspace();
     }
-
     public boolean runWhilePaused() {
         return false;
     }
-
 }
-

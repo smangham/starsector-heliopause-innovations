@@ -1,0 +1,18 @@
+{
+	"id":"tstHP_drone_reinforcement",
+	"type":"STAT_MOD",
+	"aiType":"CUSTOM",
+	"aiScript":"toaster.hp.shipsystems.DroneReinforcementAI",
+	
+	"runScriptWhileIdle":false,
+	"canUseWhileRightClickSystemOn":true,
+	
+	"statsScript":"toaster.hp.shipsystems.DroneReinforcementScript",
+	
+	"useSound":"energy_lash_activate",
+	"outOfUsesSound":"gun_out_of_ammo",
+}
+
+
+
+

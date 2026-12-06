@@ -8,9 +8,7 @@ import java.util.Random;
 
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.listeners.ApplyDamageResultAPI;
-import com.fs.starfarer.api.impl.campaign.terrain.HyperspaceTerrainPlugin;
 import com.fs.starfarer.api.impl.combat.dweller.DwellerShroud;
-import org.hyperlib.campaign.terrain.HyperLibHyperspaceTerrainPlugin;
 import org.hyperlib.combat.HyperspaceStormRenderingPlugin;
 import org.lazywizard.lazylib.MathUtils;
 import org.lwjgl.util.vector.Vector2f;

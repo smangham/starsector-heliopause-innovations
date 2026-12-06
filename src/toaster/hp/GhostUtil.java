@@ -9,7 +9,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Personalities;
 import com.fs.starfarer.api.impl.campaign.ids.Ranks;
 import com.fs.starfarer.api.impl.campaign.ids.Skills;
 import toaster.hp.campaign.ids.HullMods;
-import toaster.hp.campaign.ids.Tags;
+import toaster.hp.campaign.ids.HPTags;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +32,6 @@ public class GhostUtil {
         person.setPersonality(Personalities.RECKLESS);
         person.setRankId(Ranks.UNKNOWN);
         person.setPostId(null);
-
         person.getStats().setSkipRefresh(true);
 
         person.getStats().setLevel(10);
@@ -59,7 +58,7 @@ public class GhostUtil {
     public static List<WeaponAPI> getChargedWeapons(ShipAPI ship) {
         ArrayList<WeaponAPI> found = new ArrayList<>();
         for (WeaponAPI weapon : ship.getAllWeapons()) {
-            if (weapon.getSpec().hasTag(Tags.CHARGED_SYSTEM)) found.add(weapon);
+            if (weapon.getSpec().hasTag(HPTags.CHARGED_SYSTEM)) found.add(weapon);
         }
         return found;
     }
