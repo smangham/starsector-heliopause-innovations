@@ -129,24 +129,25 @@ $player.ability:generate_slipsurge
 !$HeliopauseTopologyIntro score:1000
 tstHP_Heliopause canAddGateIntel","$HeliopauseTopologyIntro = true","Almost as soon as Comms connects to Heliopause Innovations, the holding screen blinks out and is replaced by $name's office. Before you can even begin to explain your reason for calling, a torrent of words rush forth.
 
-""Marvellous news! You will, of course, want to see it!"" $HisOrHer hands move with wild enthusiasm, sliding holographic renderings around the space above their desk, nearly up-ending a steaming mug of coffee. ""You remember, I'm sure, the sensor readings you gave us from the Galatia Incident? Well...""
+""Marvellous news! You will, of course, want to see it!"" $HisOrHer hands move with wild enthusiasm, sliding holographic renderings around the space above their desk, nearly up-ending a teetering stack of dataslates. ""You remember, I'm sure, the sensor readings you gave us from the Galatia Incident? Well...""
 
-As they take a short breath, one hand reaches out to grab their mug off the desk as the other drags a particularly detailed rendering into the centre of their desk and enlarges it. From what you can make out it appears to be a rendering of the entire Persean sector, studded through with fuzzy-edged purple spheres that put you in mind of some sort of exotic baked good. ""Whatever Kalliochore did, well, it looks like it rang the gate like a bell"".
+With a triumphal gesture, $heOrShe drags one particularly detailed rendering centre-stage and enlarges it. A rendering of the entire Persean sector, studded through with fuzzy-edged purple blobs, like some kind of Luddic baked good.
 
-Another pause, but the smug grin on $name's face clearly indicates it is for dramatic effect.
+""Whatever Kalliochore did, well, it looks like it rang the Galatia gate like a bell.""
 
-""Or should I say... gates!""
+Another pause, but the grin on $name's face clearly indicates it is for dramatic effect.","tstHPCEOTopologyIntro1a:Continue",1
 
-Out of the corner of your eye, you notice several of your bridge crew leaning in towards the screen for a better view. ""Hypergraphy dropped by R&D to discuss some odd wavefronts they'd noticed, and they put their heads together. Turns out your fleet's readings were just what we needed to unlocking the mystery! It seems like the echo of Kalliochore's little test had set off a resonance cascade - damped, thankfully, ahah!""
+tstHPCEOTopologyIntro1a,DialogOptionSelected,$option == tstHPCEOTopologyIntro1a,,"""Or should I say... gates!""
 
-The nervous laugh and slightly widened eyes undercut $hisOrHer previous enthusiasm, and you judge it best not to ask about the possibilities and outcomes had it not been damped.
+A cascade of bright spheres ripple across the map, growing and spreading until the entire sector is a chaos of intersecting surfaces. As the holo flickers and begins to loop, $heOrShe excitedly explains ""Hypergraphy dropped by R&D to discuss some odd wavefronts they'd noticed, and they put their heads together. Turns out your fleet's readings were just what we needed! Fascinatingly, the echo of Kalliochore's, ah, accident set off a resonance cascade. Though damped, thankfully!""
 
-$name recovers $hisOrHer composure somewhat, and continues. ""Ahem. In any case, they've managed to use the readings to - well, not triangulate, per se, hypertetrahedrulate, pentachoronate, do we have a word for this?""","tstHeliopauseTopologyIntro1:""Triangulate will do""",1
-tstHPCEOTopologyIntro1,DialogOptionSelected,$option == tstHPCEOTopologyIntro1,tstHP_Heliopause addGateIntel,"""Ah, yes, well you get the idea then. We can trace back the origins of the sympathetic resonances, which is to say, the locations of the gates!""
+The rather hurried tone of their reassurance implies they would rather not linger on possibilities of an undamped cascade.
 
-$HeOrShe taps a particularly crisply-defined purple point on the map, and your Intel officer's console pings with updated navigation data. A lost gate, in the outskirts of the sector.
-""",tstHPCEOTopologyIntro2:Continue,1
-tstHPCEOTopologyIntro2,DialogOptionSelected,$option == tstHPCEOTopologyIntro2,,"""Of course, you would have expected there to be precise records of where these all were at the time of the collapse - the Domain loved its bureaucracy! But, alas, every single database we've found has been corrupted, so they languish in obscurity. One of our regular little topics of speculation - my pet theory is they were deleted by the accidental triggering of some kind of Domain anti-rebellion failsafe."" $HeOrShe looks expectantly. ""Yours?""","tstHPCEOTopologyIntro3Pass:"I couldn't say."
+""Ahem. Anyway, Hypergeopgraphy used the readings to - not triangulate, hypertetrahedrulate, pentachoronate, I'm sure there's a word for this...""","tstHPCEOTopologyIntro1b:""Triangulate will do""",1
+tstHPCEOTopologyIntro1b,DialogOptionSelected,$option == tstHPCEOTopologyIntro1,tstHP_Heliopause addGateIntel,"""Ah, yes, well you get the idea then. We can trace back the origins of the sympathetic resonances, which is to say, the locations of the gates!""
+
+$HeOrShe taps a particularly crisp purple point on the map, and your navigation officer's terminal pings with an update. A distant system, and a lost gate.",tstHPCEOTopologyIntro2:Continue,1
+tstHPCEOTopologyIntro2,DialogOptionSelected,$option == tstHPCEOTopologyIntro2,,"""Strange, of course, that we haven't a record of all their locations - the Domain loved its bureaucracy! Alas, even pre-Collapse derelicts don't have them in their nav logs, and so the gates languish in obscurity. One of our regular little topics of speculation - my pet theory is they were deleted by the accidental triggering of some kind of Domain anti-rebellion failsafe."" $HeOrShe looks expectantly. ""What's yours?""","tstHPCEOTopologyIntro3Pass:""I couldn't say.""
 tstHPCEOTopologyIntro3Domain:""I agree, a Domain failsafe.""
 tstHPCEOTopologyIntro3Path:""A Pather computer virus.""
 tstHPCEOTopologyIntro3AI:""A superintelligent AI.""
@@ -154,16 +155,29 @@ tstHPCEOTopologyIntro3Monster: ""A hyperdimensional entity."""
 tstHPCEOTopologyIntro3Pass,DialogOptionSelected,$option == tstHPCEOTopologyIntro3Pass,FireAll tstHPCEOTopologyIntro4,"""Well, I have to respect your commitment to the scientific method I suppose! Wild speculation is unbecoming, however fun""",,1
 tstHPCEOTopologyIntro3Domain,DialogOptionSelected,$option == tstHPCEOTopologyIntro3Domain,FireAll tstHPCEOTopologyIntro4, """Great minds, as they say, think alike! Much as I hate to besmirch our, ah, employer, I suppose... they did have something of an uncompromising streak.""",,1
 tstHPCEOTopologyIntro3Path,DialogOptionSelected,$option == tstHPCEOTopologyIntro3Path,FireAll tstHPCEOTopologyIntro4,"""Yes, I think that's the winner among R&D too. Personally of course, I can't say I imagine they have the patience, but I suppose I've never met one. That I know of, aha!""",,1
-tstHPCEOTopologyIntro3AI,DialogOptionSelected,$option == tstHPCEOTopologyIntro3AI,FireAll tstHPCEOTopologyIntro4,"""Ah, that old standby! Yes, I'm sure that was the plot of one of those Hegemony serials. Plucky youth from Ancrya uncovers the secret plot, signs up with the Hegemony when they arrive - completely historically inaccurate, of course!""",,1
-tstHPCEOTopologyIntro3Monster,DialogOptionSelected,$option == tstHPCEOTopologyIntro3Monster,FireAll tstHPCEOTopologyIntro4,"""That's... ah... that's a new one."" $HisOrHer brow begins to furrow as they consider the implications. ""They could write into the middle of a disk just as easily as we write into the middle of a piece of paper...""
+tstHPCEOTopologyIntro3AI,DialogOptionSelected,$option == tstHPCEOTopologyIntro3AI,FireAll tstHPCEOTopologyIntro4,"""Ah, that old standby! Well, I'm sure the Hegemony would agree.""",,1
+tstHPCEOTopologyIntro3Monster,DialogOptionSelected,$option == tstHPCEOTopologyIntro3Monster,FireAll tstHPCEOTopologyIntro4,"""That's... ah... that's a new one."" $HeOrShe blinks a few times, and $hisOrHer brow begins to furrow as they consider the implications. ""I imagine they could reach through higher dimensions to rewrite a drive as easily as we reach through the third dimension to draw in the middle of a piece of paper...""
  
- ""Well, I say we, those few analog enthusiasts around.  Met one in a bar a while back, fascinating chat!"" Having sufficiently distracted themselves from the uncomfortable implications of your suggestion, $name safely returns to focus. ""Anyway, where were we?""",,1
-tstHPCEOTopologyIntro4, tstHPCEOTopologyIntro4,,"AddTextSmall ""Gained ability to turn Hyperspace Topography in to receive Gate Intel"" highlight
+$HisOrHer voice, slowing as it made its way through the sentence, suddenly bounces back. ""Well, I say we! Those few analog enthusiasts around.  Met one in a bar a while back, fascinating chat!"" Having distracted themselves from the uncomfortable implications of your suggestion, $name returns to focus.",,1
+tstHPCEOTopologyIntro4, tstHPCEOTopologyIntro4,,"AddTextSmall ""Gained ability to turn Hyperspace Topography Data in to receive Gate Intel"" highlight
 FireAll PopulateOptions","""In any case, I pressed Hypergraphy but they insisted they simply didn't have the data to pin down the rest of the gates - the uncertainties are too high. With a significant amount of new hyperspace topography data, however, they reckon the echoes of the echoes and so on will help them pin the things down. So by all means, if you have any, do let us know!""
 
 There is a short pause. ""Actually, terribly sorry, I forgot to ask why you called in the first place...""",,1
 ,,,,,,
+tstHPCEOTopologySubmitNoData,PopulateOptions,"$id == tstHP_heliopause_ceo
+$HeliopauseTopologyIntro
+!PlayerHasCargo topographic_data","SetEnabled tstHPCEOTopologySubmit1 false
+SetTooltip tstHPCEOSellData1 ""You do not have any Topology Data.""",,"tstHPCEOTopologySubmit1:""I have the data to find a new Gate.""",1
+tstHPCEOTopologySubmitNoGate,PopulateOptions,"$id == tstHP_heliopause_ceo
+$HeliopauseTopologyIntro
+PlayerHasCargo topographic_data
+!tstHP_Heliopause canAddGateIntel","SetEnabled tstHPCEOTopologySubmit1 false
+SetTooltip tstHPCEOSellData1 ""You have discovered all gates in the sector.""",,"tstHPCEOTopologySubmit1:""I have the data to find a new Gate.""",1
 tstHPCEOTopologySubmit,PopulateOptions,"$id == tstHP_heliopause_ceo
+$HeliopauseTopologyIntro
+PlayerHasCargo topographic_data
+tstHP_Heliopause canAddGateIntel",,,"tstHPCEOTopologySubmit1:""I have the data to find a new Gate.""",1
+tstHPCEOTopologySubmit1,PopulateOptions,"$id == tstHP_heliopause_ceo
 $HeliopauseTopologyIntro
 PlayerHasCargo topographic_data
 tstHP_Heliopause canAddGateIntel","tstHP_Heliopause addGateIntel
@@ -335,87 +349,87 @@ Your business concluded, $personFirstName signs off.",cutCommLink:Close the comm
 ,,,,,,
 # ================ Mission 2: Gather data using the Prototype Holiday ================,,,,,,
 # ---------------- Stage 1: Talk to CEO ----------------,,,,,,
-tstHPMissionHolidayOption,tstHP_mHoliday_option,,,,tstHPMissionHolidayText:Ask about the trial data.,1
-tstHPMissionHolidayOptionDev,tstHP_mHoliday_option,$global.isDevMode,,,tstHPMissionHolidayDev:>> (dev) Accept mission.,1
-tstHPMissionHolidayBlurb,tstHP_mHoliday_blurb,,,"""Ah, we were just about to launch a new trial! You're just the person to help with the data gathering.""",,1
-tstHPMissionHolidayText,DialogOptionSelected,$option == tstHPMissionHolidayText,$missionId = tstHP_mHoliday,"""Excellent, excellent! Now, for a little context, tell me - have you spent much time in cryo?""","tstHPMissionHolidayText1Lots:""A very long time.""
-tstHPMissionHolidayText1Little:""Some, from time to time.""
-tstHPMissionHolidayText1Little:""Thankfully not.""",1
-tstHPMissionHolidayText1Lots,DialogOptionSelected,$option == tstHPMissionHolidayText1Lots,FireAll tstHPMissionHolidayText1,"$personFirstName raises their eyebrows in slight concern.
-
-""Well, I'm glad to see you've made it through no worse for the wear.""",,1
-tstHPMissionHolidayText1Little,DialogOptionSelected,$option == tstHPMissionHolidayText1Little,FireAll tstHPMissionHolidayText1,"""Yes, most spacers I've met have  had the odd stint.""",,1
-tstHPMissionHolidayText1None,DialogOptionSelected,$option == tstHPMissionHolidayText1None,FireAll tstHPMissionHolidayText1,"$personFirstName raises their eyebrowns in slight surprise.
-
-""Ah, I suppose you're one of the lucky ones then. Or good, rather.""",,1
-tstHPMissionHolidayText1,tstHPMissionHolidayText1,,,"""Now, I myself have spent a little time in the freezer! A short stint to preserve oxygen after our filters failed out on a survey.""
-
-$HeOrShe briefly shivers as they recall the memories. ""Not a pleasant experience I must say, and by no means as safe as the technique's long pedigree should suggest. Fortunately, I aroused with mere freezer burn, but several of my colleagues sadly never woke at all. A waste of fine minds, and finer folk.""","tstHPMissionHolidayText2:""Continue""",1
-tstHPMissionHolidayText2,DialogOptionSelected,$option == tstHPMissionHolidayText2,,"$HeOrShe swipes several holo-displays, and their mood clearly lifts as a ship begins to float in front of them.
-
-""Heliopause Innovations has, er, innovated a solution for our woes! Pre-Collapse, one of our main trials was the Holiday - a fascinating application of temporal physics for what marketing has insisted we call 'chronosleep', but is frankly simply stasis. Unlike cryosleep, the technique is failsafe! Should the power be cut, or systems damaged,  'chronosleepers'  simply return to local timeflows.""
-
-""Consider the applications! The  great irony of space travel has always been that our defeat  of relativity and time dilation has subjected us to months of tedium. With this technology, passengers can simply skip to the end of their journey, without enduring the risks of cryosleep. ""
-
-$HisOrHer previously sombre tone has now been completely subsumed into a tide of enthusiasm.","tstHPMissionHolidayText3:""Why do you need my help?""",1
-tstHPMissionHolidayText3,DialogOptionSelected,$option == tstHPMissionHolidayText3,,"""Aha, here is the tricky bit! The technology is somewhat hard to scale, and our platform for it, the Holiday, is based on the Starliner. A grand vessel, I'm sure you'd agree, but somewhat too grand for our depleted sector.  A smaller vessel would be much more commercially viable, and so R&D had the idea to use a Holiday as a 'scale model' of one - after all, to a large ship the spacetime near of a black hole is as warped as that near a star is to a small one! We simply need some occupants for the stasis chambers.""
-
-""The ethics there are something of a challenge, I'll admit. Fortunately for us, if perhaps not for all, an accident at Nomios defrosted a bank of patients with no brain activity. The cryosanctum has agreed to transfer us the patients for our trial whilst  the lawsuit is ongoing, to save on the medical bills. A win-win! Well, excepting the poor unfortunates themselves, but I'm sure they would be comforted to know of their contribution to the cutting-edge of science.""","tstHPMissionHolidayText4Merc:""The legal fees will be high enough.""
-tstHPMissionHolidayText4Knowledge:""Better to die for something than nothing.""
-tstHPMissionHolidayText4Humanitarian:""This is undignified.""",
-tstHPMissionHolidayText4Mercenary,DialogOptionSelected,$option == tstHPMissionHolidayText3Knowledge,"FireAll tstHPMissionHolidayText4
-$player.ethosMercenary++","$HeOrShe nods. ""Whilst I must admit I business is not my first love, as CEO have certainly come to appreciate a good deal when one presents itself.""",,1
-tstHPMissionHolidayText4Knowledge,DialogOptionSelected,$option == tstHPMissionHolidayText3Knowledge,"FireAll tstHPMissionHolidayText4
-$player.ethosKnowledge++","$HeOrShe beams. ""Exactly! Better that you leave the world richer in knowledge than you found it.""",,1
-tstHPMissionHolidayText4Humanitarian,DialogOptionSelected,$option == tstHPMissionHolidayText3Knowledge,"FireAll tstHPMissionHolidayText4
-$player.ethosHumanitarian++","$HeOrShe frowns. ""I can hardly think of a more dignified cause than the pursuit of knowledge.""",,1
-tstHPMissionHolidayText4,tstHPMissionHolidayText4,,,"""Anyway, whilst the legal wrangling is likely to be interminable, we're keen to start our trials as soon as possible. Can I prevail on you to take the prototype to Nomios and then on to the test location?""","tstHPMissionHolidayAccept:""Yes""
-tstHPMissionHolidayDecline:""No""",1
-tstHPMissionHolidayAccept,DialogOptionSelected,$option == tstHPMissionHolidayAccept,"SetTextHighlights $tstHP_mHoliday_reward
-Call $global.tstHP_mHoliday_ref showMap ""Target: Deep Hyperspace""","""Marvellous! You prove ever the reliable collaborator.""",tstHPMissionHolidayAccept1:Continue,1
-tstHPMissionHolidayAccept2,DialogOptionSelected,$option == tstHPMissionHolidayAccept2,"SetTextHighlights $tstHP_mHoliday_reward
-Call $global.tstHP_mHoliday_ref showMap ""Target: Deep Hyperspace""","After the schematics for the Holiday are beamed through, Tech and Engineering quickly assemble a skeleton crew capable of managing the esoteric systems aboard, who shuttle down for a short briefing with Heliopause Innovations R&D. Tech relays that, much their disappointment, the amenities for which the Starliner is famous are absent - airy corridors choked with snaking cables and the numerous bars and function rooms now humming banks of t",cutCommLink:Leave,1
-tstHPMissionHolidayDecline,DialogOptionSelected,$option == tstHPMissionHolidayDecline,"AddTextSmall ""Received enhanced hyperspace sensor protocols"" highlight
-Call $mHub accept $missionId
-Call $mHub returnToList","""Marvellous! Then burn bright, as they say.""
-A ping on your communications officer's terminal indicates the approximate location of your target has been transferred.",,1
-tstHPMissionHolidayDev,DialogOptionSelected,$option == tstHPMissionHolidayDev,"$missionId = tstHP_mHoliday
-Call $mHub accept $missionId",>> Accepted mission,cutCommLink:Close the comm link,1
-# ---------------- Stage 2: Collect Cryopatients  ----------------,,,,,,
-tstHPMissionHolidayCryoGreet,PickGreeting,"$global.tstHP_mHoliday_stage_COLLECT_CRYO
-$market.id == nomios
-$postId == executive",,,tstHPMissionHolidayCryo1:Take a shuttle down,1
-tstHPMissionHolidayCryo1,DialogOptionSelected,$option == tstHPMissionHolidayCryo1,,"""Nomios' port issues you your landing authority, and you join the wave of shuttles heading down to collect your new passengers. Your descent is accompanied by the frequent soft pings of the shuttle's IF/F system registering weapons locks, a melody written in the overlapping arcs of Nomios' extensive defence batteries. Thick, armoured hangar doors open for landing, and beneath the watchful gaze of the anti-personnel turrets within teams of white-clad medical technicians approach the other shuttles, preparing for patient transport. Yours instead attracts a set of functionaries in minimalist suits of dark navy, set off by a small glint of gold from their Mbaye-Gogol badges.
-
-Your escort takes you through the multiple layers of security door designed to ensure the sleepers are not unduly disturbed, and into a maze of office corridors towards $name's office. Unlike the hangar, no overt security is visible, but figures linger in side doorways and passages; the lines of their tailoring hinting, subtly, of armoured bodysuits and holsters beneath. Glancing at the dark wooden panels that cover the walls you idly wonder which conceal even more defensive measures.
-
-You finally arrive at a door with a smooth, plain gold nameplate like many you've passed, except for the projected of ""Director of Client Management"" over it. Within, $name stands with their back to you, watching out a wall-length window as a haze of ammonia steam hovers above an array of heatsink vanes, their gentle orange glow evaporating hydrocarbon snowflakes before they can even land. The view has the sluggish perspective of a micromirror array.
-
-$HeOrShe turns to face you, and gestures to the chair in front of the grey slate office table. ""Captain $playerName. Please, sit"".","tstHPMissionHolidayCryo1Sit: Sit
-tstHPMissionHolidayCryo1Stand: Stand",1
-tstHPMissionHolidayCryo1Sit,DialogOptionSelected,$option == tstHPMissionHolidayCryo1Sit,FireAll tstHPMissionHolidayCryo2,+Sit,,1
-tstHPMissionHolidayCryo1Stand,DialogOptionSelected,$option == tstHPMissionHolidayCryo1Stand,FireAll tstHPMissionHolidayCryo2,+Stand,,1
-tstHPMissionHolidayCryo2,tstHPMissionHolidayCryo2,,FireAll tstHPMissionHolidayCryo3,"$name remains standing; there is, you notice, no chair behind the desk.
-
-""Thank you for your prompt arrival."" They gesture again, to a TriPad on the table. ""You are here to take temporary custody of the clients injured in the unforseen and unmitigable incident in section 43b. Please confirm that, In your capacity as subcontractor representing Heliopause Industries, you accept custody of them until such a point as your task is complete and you have returned them here or, pursuiant to the conclusion of litigation, to their designated beneficiaries as listed in appendix 2."" The sentence is spoken with a practised legal precision.",,
-tstHPMissionHolidayCryo3Incident,tstHPMissionHolidayCryo2,!$askedIncident,,,"tstHPMissionCryo3Incident: ""What incident?""",1
-tstHPMissionHolidayCryo3Incident1,DialogOptionSelected,$option == tstHPMissionHolidayCryo3Incident1,"$askedIncident = true 1
-FireAll tstHPMissionHolidayCryo3","They appear impassive; if the question might have led to any tells, extensive practise, or equally extensive cybernetics, have removed them. ""I refer you to our deposition in litigation. A sudden and dramatic temperature increase within a client's cryocasket led to a flash coolant evaporation, and the explosive failure of coolant containment led to temporary failure of the local loop. This can only have been the result of a fault in combat implants the client chose not to disclose, and would have been barred if they had. Culpability rests entirely with Client A"".",,1
-tstHPMissionHolidayCryo3Ligitation,tstHPMissionHolidayCryo2,!$askedLitigation,,,"tstHPMissionCryo3Litigation: ""You mentioned litigation?""",1
-tstHPMissionHolidayCryo3Litigation1,DialogOptionSelected,$option == tstHPMissionHolidayCryo2Litigation1,"$askedLitigation = true 1
-FireAll tstHPMissionHolidayCryo3","""Our cryosanctum is the most secure facility in the sector. Our clients know they will require credits in their future lives, and place their funds in trust with us, which we manage for a modest fee. Should our they pass or their recovery become non-viable, we return them and their investment to their designated beneficiaries. Thus, as you can see, we have every financial incentive to keep them alive.""
-
-""Despite this, the beneficiaries of the clients who were affected by the incident in sector 43b have levied suit against us, charging that their terminal condition was imposed as a cost-saving measure. Not only does their litigation against us delay release of the clients and their funds, it further winnows them with medical expenses.""","tstHPMissionCryo3LitigationHumanitarian: ""This situation just reduces human lives to bank accounts.""
-tstHPMissionCryo3LitigationNeutral: ""Sounds cutthroat.""
-tstHPMissionCryo3LitigationMercenary: ""So how were their funds performing?""",1
-tstHPMissionHolidayCryo3Beneficiaries,tstHPMissionHolidayCryo2,!$askedBeneficiaries,,,"tstHPMissionCryo3Beneficiaries: ""Who are the beneficiaries?""",1
-tstHPMissionHolidayCryo3Beneficiaries1,DialogOptionSelected,$option == tstHPMissionHolidayCryo2Beneficiaries1,"$askedBeneficiaries = true 1
-FireAll tstHPMissionHolidayCryo3","""",,1
-,,,,"""Please confirm the release."" Once more there is no perceptible change in expression or tone of voice, but it is clear enough they have no interest in continuing discussion.",,1
-,,,,,,
-,,,,"They appear impassive; extensive practise, or equally extensive cybernetics, have removed whatever tells they might have. ""Our cryosanctum is the most secure facility in the sector. Clients know they will require credits in their future lives, and invest significantly with us. We manage their portfolios and use the returns to fund their costs, for only a modest management fee. Should they pass, we return their investment to their designated benificiaries;  we have every financial incentive to keep them alive.""
-
-""As stated in our deposition, a sudden and dramatic temperature increase within a client's cryocasket led to a flash coolant evaporation, and the explosive failure of coolant containment led to temporary loss of the coolant loop to the sector. This can only have been the result of a fault in combat implants the client chose not to disclose, and would have been barred if they had. Culpability rests entirely with Client A, and not only does litigation delay release of the clients and their funds, it further winnows them with medical expenses."" ",,
+# tstHPMissionHolidayOption,tstHP_mHoliday_option,,,,tstHPMissionHolidayText:Ask about the trial data.,1
+# tstHPMissionHolidayOptionDev,tstHP_mHoliday_option,$global.isDevMode,,,tstHPMissionHolidayDev:>> (dev) Accept mission.,1
+# tstHPMissionHolidayBlurb,tstHP_mHoliday_blurb,,,"""Ah, we were just about to launch a new trial! You're just the person to help with the data gathering.""",,1
+# tstHPMissionHolidayText,DialogOptionSelected,$option == tstHPMissionHolidayText,$missionId = tstHP_mHoliday,"""Excellent, excellent! Now, for a little context, tell me - have you spent much time in cryo?""","tstHPMissionHolidayText1Lots:""A very long time.""
+# tstHPMissionHolidayText1Little:""Some, from time to time.""
+# tstHPMissionHolidayText1Little:""Thankfully not.""",1
+# tstHPMissionHolidayText1Lots,DialogOptionSelected,$option == tstHPMissionHolidayText1Lots,FireAll tstHPMissionHolidayText1,"$personFirstName raises their eyebrows in slight concern.
+#
+# ""Well, I'm glad to see you've made it through no worse for the wear.""",,1
+# tstHPMissionHolidayText1Little,DialogOptionSelected,$option == tstHPMissionHolidayText1Little,FireAll tstHPMissionHolidayText1,"""Yes, most spacers I've met have  had the odd stint.""",,1
+# tstHPMissionHolidayText1None,DialogOptionSelected,$option == tstHPMissionHolidayText1None,FireAll tstHPMissionHolidayText1,"$personFirstName raises their eyebrowns in slight surprise.
+#
+# ""Ah, I suppose you're one of the lucky ones then. Or good, rather.""",,1
+# tstHPMissionHolidayText1,tstHPMissionHolidayText1,,,"""Now, I myself have spent a little time in the freezer! A short stint to preserve oxygen after our filters failed out on a survey.""
+#
+# $HeOrShe briefly shivers as they recall the memories. ""Not a pleasant experience I must say, and by no means as safe as the technique's long pedigree should suggest. Fortunately, I aroused with mere freezer burn, but several of my colleagues sadly never woke at all. A waste of fine minds, and finer folk.""","tstHPMissionHolidayText2:""Continue""",1
+# tstHPMissionHolidayText2,DialogOptionSelected,$option == tstHPMissionHolidayText2,,"$HeOrShe swipes several holo-displays, and their mood clearly lifts as a ship begins to float in front of them.
+#
+# ""Heliopause Innovations has, er, innovated a solution for our woes! Pre-Collapse, one of our main trials was the Holiday - a fascinating application of temporal physics for what marketing has insisted we call 'chronosleep', but is frankly simply stasis. Unlike cryosleep, the technique is failsafe! Should the power be cut, or systems damaged,  'chronosleepers'  simply return to local timeflows.""
+#
+# ""Consider the applications! The  great irony of space travel has always been that our defeat  of relativity and time dilation has subjected us to months of tedium. With this technology, passengers can simply skip to the end of their journey, without enduring the risks of cryosleep. ""
+#
+# $HisOrHer previously sombre tone has now been completely subsumed into a tide of enthusiasm.","tstHPMissionHolidayText3:""Why do you need my help?""",1
+# tstHPMissionHolidayText3,DialogOptionSelected,$option == tstHPMissionHolidayText3,,"""Aha, here is the tricky bit! The technology is somewhat hard to scale, and our platform for it, the Holiday, is based on the Starliner. A grand vessel, I'm sure you'd agree, but somewhat too grand for our depleted sector.  A smaller vessel would be much more commercially viable, and so R&D had the idea to use a Holiday as a 'scale model' of one - after all, to a large ship the spacetime near of a black hole is as warped as that near a star is to a small one! We simply need some occupants for the stasis chambers.""
+#
+# ""The ethics there are something of a challenge, I'll admit. Fortunately for us, if perhaps not for all, an accident at Nomios defrosted a bank of patients with no brain activity. The cryosanctum has agreed to transfer us the patients for our trial whilst  the lawsuit is ongoing, to save on the medical bills. A win-win! Well, excepting the poor unfortunates themselves, but I'm sure they would be comforted to know of their contribution to the cutting-edge of science.""","tstHPMissionHolidayText4Merc:""The legal fees will be high enough.""
+# tstHPMissionHolidayText4Knowledge:""Better to die for something than nothing.""
+# tstHPMissionHolidayText4Humanitarian:""This is undignified.""",
+# tstHPMissionHolidayText4Mercenary,DialogOptionSelected,$option == tstHPMissionHolidayText3Knowledge,"FireAll tstHPMissionHolidayText4
+# $player.ethosMercenary++","$HeOrShe nods. ""Whilst I must admit I business is not my first love, as CEO have certainly come to appreciate a good deal when one presents itself.""",,1
+# tstHPMissionHolidayText4Knowledge,DialogOptionSelected,$option == tstHPMissionHolidayText3Knowledge,"FireAll tstHPMissionHolidayText4
+# $player.ethosKnowledge++","$HeOrShe beams. ""Exactly! Better that you leave the world richer in knowledge than you found it.""",,1
+# tstHPMissionHolidayText4Humanitarian,DialogOptionSelected,$option == tstHPMissionHolidayText3Knowledge,"FireAll tstHPMissionHolidayText4
+# $player.ethosHumanitarian++","$HeOrShe frowns. ""I can hardly think of a more dignified cause than the pursuit of knowledge.""",,1
+# tstHPMissionHolidayText4,tstHPMissionHolidayText4,,,"""Anyway, whilst the legal wrangling is likely to be interminable, we're keen to start our trials as soon as possible. Can I prevail on you to take the prototype to Nomios and then on to the test location?""","tstHPMissionHolidayAccept:""Yes""
+# tstHPMissionHolidayDecline:""No""",1
+# tstHPMissionHolidayAccept,DialogOptionSelected,$option == tstHPMissionHolidayAccept,"SetTextHighlights $tstHP_mHoliday_reward
+# Call $global.tstHP_mHoliday_ref showMap ""Target: Deep Hyperspace""","""Marvellous! You prove ever the reliable collaborator.""",tstHPMissionHolidayAccept1:Continue,1
+# tstHPMissionHolidayAccept2,DialogOptionSelected,$option == tstHPMissionHolidayAccept2,"SetTextHighlights $tstHP_mHoliday_reward
+# Call $global.tstHP_mHoliday_ref showMap ""Target: Deep Hyperspace""","After the schematics for the Holiday are beamed through, Tech and Engineering quickly assemble a skeleton crew capable of managing the esoteric systems aboard, who shuttle down for a short briefing with Heliopause Innovations R&D. Tech relays that, much their disappointment, the amenities for which the Starliner is famous are absent - airy corridors choked with snaking cables and the numerous bars and function rooms now humming banks of t",cutCommLink:Leave,1
+# tstHPMissionHolidayDecline,DialogOptionSelected,$option == tstHPMissionHolidayDecline,"AddTextSmall ""Received enhanced hyperspace sensor protocols"" highlight
+# Call $mHub accept $missionId
+# Call $mHub returnToList","""Marvellous! Then burn bright, as they say.""
+# A ping on your communications officer's terminal indicates the approximate location of your target has been transferred.",,1
+# tstHPMissionHolidayDev,DialogOptionSelected,$option == tstHPMissionHolidayDev,"$missionId = tstHP_mHoliday
+# Call $mHub accept $missionId",>> Accepted mission,cutCommLink:Close the comm link,1
+# # ---------------- Stage 2: Collect Cryopatients  ----------------,,,,,,
+# tstHPMissionHolidayCryoGreet,PickGreeting,"$global.tstHP_mHoliday_stage_COLLECT_CRYO
+# $market.id == nomios
+# $postId == executive",,,tstHPMissionHolidayCryo1:Take a shuttle down,1
+# tstHPMissionHolidayCryo1,DialogOptionSelected,$option == tstHPMissionHolidayCryo1,,"""Nomios' port issues you your landing authority, and you join the wave of shuttles heading down to collect your new passengers. Your descent is accompanied by the frequent soft pings of the shuttle's IF/F system registering weapons locks, a melody written in the overlapping arcs of Nomios' extensive defence batteries. Thick, armoured hangar doors open for landing, and beneath the watchful gaze of the anti-personnel turrets within teams of white-clad medical technicians approach the other shuttles, preparing for patient transport. Yours instead attracts a set of functionaries in minimalist suits of dark navy, set off by a small glint of gold from their Mbaye-Gogol badges.
+#
+# Your escort takes you through the multiple layers of security door designed to ensure the sleepers are not unduly disturbed, and into a maze of office corridors towards $name's office. Unlike the hangar, no overt security is visible, but figures linger in side doorways and passages; the lines of their tailoring hinting, subtly, of armoured bodysuits and holsters beneath. Glancing at the dark wooden panels that cover the walls you idly wonder which conceal even more defensive measures.
+#
+# You finally arrive at a door with a smooth, plain gold nameplate like many you've passed, except for the projected of ""Director of Client Management"" over it. Within, $name stands with their back to you, watching out a wall-length window as a haze of ammonia steam hovers above an array of heatsink vanes, their gentle orange glow evaporating hydrocarbon snowflakes before they can even land. The view has the sluggish perspective of a micromirror array.
+#
+# $HeOrShe turns to face you, and gestures to the chair in front of the grey slate office table. ""Captain $playerName. Please, sit"".","tstHPMissionHolidayCryo1Sit: Sit
+# tstHPMissionHolidayCryo1Stand: Stand",1
+# tstHPMissionHolidayCryo1Sit,DialogOptionSelected,$option == tstHPMissionHolidayCryo1Sit,FireAll tstHPMissionHolidayCryo2,+Sit,,1
+# tstHPMissionHolidayCryo1Stand,DialogOptionSelected,$option == tstHPMissionHolidayCryo1Stand,FireAll tstHPMissionHolidayCryo2,+Stand,,1
+# tstHPMissionHolidayCryo2,tstHPMissionHolidayCryo2,,FireAll tstHPMissionHolidayCryo3,"$name remains standing; there is, you notice, no chair behind the desk.
+#
+# ""Thank you for your prompt arrival."" They gesture again, to a TriPad on the table. ""You are here to take temporary custody of the clients injured in the unforseen and unmitigable incident in section 43b. Please confirm that, In your capacity as subcontractor representing Heliopause Industries, you accept custody of them until such a point as your task is complete and you have returned them here or, pursuiant to the conclusion of litigation, to their designated beneficiaries as listed in appendix 2."" The sentence is spoken with a practised legal precision.",,
+# tstHPMissionHolidayCryo3Incident,tstHPMissionHolidayCryo2,!$askedIncident,,,"tstHPMissionCryo3Incident: ""What incident?""",1
+# tstHPMissionHolidayCryo3Incident1,DialogOptionSelected,$option == tstHPMissionHolidayCryo3Incident1,"$askedIncident = true 1
+# FireAll tstHPMissionHolidayCryo3","They appear impassive; if the question might have led to any tells, extensive practise, or equally extensive cybernetics, have removed them. ""I refer you to our deposition in litigation. A sudden and dramatic temperature increase within a client's cryocasket led to a flash coolant evaporation, and the explosive failure of coolant containment led to temporary failure of the local loop. This can only have been the result of a fault in combat implants the client chose not to disclose, and would have been barred if they had. Culpability rests entirely with Client A"".",,1
+# tstHPMissionHolidayCryo3Ligitation,tstHPMissionHolidayCryo2,!$askedLitigation,,,"tstHPMissionCryo3Litigation: ""You mentioned litigation?""",1
+# tstHPMissionHolidayCryo3Litigation1,DialogOptionSelected,$option == tstHPMissionHolidayCryo2Litigation1,"$askedLitigation = true 1
+# FireAll tstHPMissionHolidayCryo3","""Our cryosanctum is the most secure facility in the sector. Our clients know they will require credits in their future lives, and place their funds in trust with us, which we manage for a modest fee. Should our they pass or their recovery become non-viable, we return them and their investment to their designated beneficiaries. Thus, as you can see, we have every financial incentive to keep them alive.""
+#
+# ""Despite this, the beneficiaries of the clients who were affected by the incident in sector 43b have levied suit against us, charging that their terminal condition was imposed as a cost-saving measure. Not only does their litigation against us delay release of the clients and their funds, it further winnows them with medical expenses.""","tstHPMissionCryo3LitigationHumanitarian: ""This situation just reduces human lives to bank accounts.""
+# tstHPMissionCryo3LitigationNeutral: ""Sounds cutthroat.""
+# tstHPMissionCryo3LitigationMercenary: ""So how were their funds performing?""",1
+# tstHPMissionHolidayCryo3Beneficiaries,tstHPMissionHolidayCryo2,!$askedBeneficiaries,,,"tstHPMissionCryo3Beneficiaries: ""Who are the beneficiaries?""",1
+# tstHPMissionHolidayCryo3Beneficiaries1,DialogOptionSelected,$option == tstHPMissionHolidayCryo2Beneficiaries1,"$askedBeneficiaries = true 1
+# FireAll tstHPMissionHolidayCryo3","""",,1
+# ,,,,"""Please confirm the release."" Once more there is no perceptible change in expression or tone of voice, but it is clear enough they have no interest in continuing discussion.",,1
+#,,,,,,
+#,,,,"They appear impassive; extensive practise, or equally extensive cybernetics, have removed whatever tells they might have. ""Our cryosanctum is the most secure facility in the sector. Clients know they will require credits in their future lives, and invest significantly with us. We manage their portfolios and use the returns to fund their costs, for only a modest management fee. Should they pass, we return their investment to their designated benificiaries;  we have every financial incentive to keep them alive.""
+#
+#""As stated in our deposition, a sudden and dramatic temperature increase within a client's cryocasket led to a flash coolant evaporation, and the explosive failure of coolant containment led to temporary loss of the coolant loop to the sector. This can only have been the result of a fault in combat implants the client chose not to disclose, and would have been barred if they had. Culpability rests entirely with Client A, and not only does litigation delay release of the clients and their funds, it further winnows them with medical expenses."" ",,
 # ---------------- Stage 3: Reach Black Hole  ----------------,,,,,,
 # ---------------- Stage 4: Return Cryopatients  ----------------,,,,,,
 # ---------------- Stage 5: Return to Heliopause  ----------------,,,,,,
@@ -424,169 +438,44 @@ $global.tstHP_mHoliday_stage_RETURN",ShowPersonVisual,,,
 ,,,,,,
 # ================ Mission 2B: Search for the missing Mothership ================,,,,,,
 # ---------------- Stage 1: Talk to CEO ----------------,,,,,,
-tstHPMissionGuideOption,tstHP_mGuide_option,,,,tstHPMissionPinnacleText:Ask about the hyperwave ping.,1
-# tstHPMissionPinnacleOptionDev,tstHP_mPinnacle_option,$global.isDevMode,,,tstHPMissionPinnacleDev:>> (dev) Accept mission.,1
-tstHPMissionGuideBlurb,tstHP_mGuide_blurb,,,"A conspiratorial look comes over $hisOrHer face.  ""An old system down in Archives registerd a hyperwave ping. A very interesting one...""",,1
-# tstHPMissionPinnacleText,DialogOptionSelected,$option == tstHPMissionPinnacleText,$missionId = tstHP_mPinnacle,"The smile on $hisOrHer face broadens.
-#
-# ""Wonderful! Now, Heliopause has done its best to hold things together since the Collapse - we were never really intended to be self-sufficient, but then nothing here was.""
-#
-# ""Anyway, my predecessors had to pivot some of our prototypes to production quite fast. In some cases, perhaps too fast.""
-#
-# You notice $hisOrHer hands start to fidget with one of the assorted gadgets on the desk.",tstHPMissionPinnacleText1:Continue,1
-# tstHPMissionPinnacleText1,DialogOptionSelected,$option == tstHPMissionPinnacleText1,,"""Er, anyway, I'm sure you've seen the Pinnacle - our stormproof stalwart of exploration expeditions!""
-#
-# ""Well, some of the earlier models were slightly more ambitious. After some teething problems, and a few missing fleets that the company couldn't afford, the concept was simplified for production.""
-#
-# ""But, but, but!"" $heOrShe jabs a finger to the sky as $heOrShe repeats $himOrHerself, enthusiasm surging back.","tstHPMissionPinnacleText2:""Do go on.""",1
-# tstHPMissionPinnacleText2,DialogOptionSelected,$option == tstHPMissionPinnacleText2,"SetTextHighlights ""Pinnacle Mark 1""","""R&D have found one! A lost prototype, state-of-the-art Domain technology - the Pinnacle Mark 1. We'd seen glimpses, from time to time, but it was lost in deep hyperspace and the sensor profile was simply too low to trace reliably.""
-#
-# ""However it looks like, and bear with me if this isn't your field, that H-field excitations appear to end up coupling to the phase inductor coils in a way that results in a subtle polarisations to their associated tachyon flares!""","tstHPMissionPinnacleText3Know:""I understand.""
-# tstHPMissionPinnacleText3Lie:""I understand."" (lie)
-# tstHPMissionPinnacleText3Dont:""I don't understand.""",1
-# tstHPMissionPinnacleText3Know,DialogOptionSelected,$option == tstHPMissionPinnacleText3Know,FireAll tstHPMissionPinnacleText3Actual,,,1
-# tstHPMissionPinnacleText3Lie,DialogOptionSelected,$option == tstHPMissionPinnacleText3Lie,"FireAll tstHPMissionPinnacleText3Actual
-# $player.ethosLiar++",,,1
-# tstHPMissionPinnacleText3Dont,DialogOptionSelected,$option == tstHPMissionPinnacleText3Dont,FireAll tstHPMissionPinnacleText3Actual,,,1
-# tstHPMissionPinnacleText3,tstHPMissionPinnacleText3Actual,,,"Beaming with triumph, $heOrShe is clearly too caught up in the telling of the tale to hear.
-#
-# ""Anyway, what that means is that they've triangulated the prototype using, ah, the 'reflected glow' of the storm, or close enough. Which means it is within our grasp once again! So to get to the point, we're offering to commission you and your $shipOrFleet to recover and and return it.""","tstHP_mPinnacle_briefing4:""Where should I look?""",1
-# tstHPMissionPinnacleText4,DialogOptionSelected,$option == tstHP_mPinnacle_briefing4,"SetTextHighlights $tstHP_mPinnacle_reward
-# Call $global.tstHP_mPinnacle_ref showMap ""Target: Deep Hyperspace""","""Excellent! It's, ah, somewhere around here-ish"". $HeOrShe waves $hisOrHer hand towards one of the privacy-blurred holos on their desk, before remembering to approve transmission. The fuzzy shapes resolve into a point on a hyperspace chart of the sector.
-#
-# ""Excellent! You're venturing into the storm, but we'll certainly make it worth your while - if the black box kept running, there'll be almost 200 years of data in it, let alone the value our engineering department will get from recovery! Let's say $tstHP_mPinnacle_reward credits.""","tstHP_mPinnacle_briefing5:""I'll be back with your missing ship.""",1
-# tstHPMissionPinnacleText5,DialogOptionSelected,$option == tstHP_mPinnacle_briefing5,"AddTextSmall ""Received enhanced hyperspace sensor protocols"" highlight
-# Call $mHub accept $missionId
-# Call $mHub returnToList","""Marvellous! Then burn bright, as they say.""
-# A ping on your communications officer's terminal indicates the approximate location of your target has been transferred.",cutCommLink:Close the comm link,1
-# tstHPMissionPinnacleDev,DialogOptionSelected,$option == tstHPMissionPinnacleDev,"$missionId = tstHP_mPinnacle
-# Call $mHub accept $missionId",>> Accepted mission,cutCommLink:Close the comm link,1
-# # ---------------- Stage 2: Found the fleet, fighting ----------------,,,,,
-# tstHPMissionPinnacleFleetFind,BeginFleetEncounter,"$tstHP_mPinnacle_fleet score:1000
+tstHPMissionGuideOption,tstHP_mGuide_option,,,,"tstHPMissionGuideText:Ask about the hyperwave ping.",1
+tstHPMissionGuideBlurb,tstHP_mGuide_blurb,,,"""Archives flagged some recent Explorarium transponder records we received from a scavenger, which need chasing up.""",,1
+tstHPMissionGuideText,DialogOptionSelected,$option == tstHPMissionGuideText,$missionId = tstHP_mGuide,"""Marvellous! So, as I'm sure I mentioned before, our original role was to decommission Domain survey drones. They can be a tad dangerous, and people did tend to, ah, bridle somewhat at the apparent hypocrisy of the Domain sending out AI probes everywhere.""
+
+A brief pause, then $name issues a hasty disclaimer, hand waving away the imagined concerns. ""Not that I'm asserting hypocrisy, of course, heavens no! Simply that some failed to appreciate the, ahem, nuances of the Explorarium viz-a-viz the Technology Standards and suchlike.""","tstHPMissionGuideText1Neutral:""Understood.""
+tstHPMissionGuideText1Ruthless:""It was hypocritical, but the strong make the rules and the weak follow them.""
+tstHPMissionGuideText1Cynic:""It was hypocritical, but that's the Domain all over.""
+tstHPMissionGuideText1Luddic:""It was hypocritical, dangerous hubris.""",1
+tstHPMissionGuideText1Neutral,DialogOptionSelected,$option == tstHPMissionGuideText1Neutral,FireAll tstHPMissionGuideText2,,,1
+tstHPMissionGuideText1Ruthless,DialogOptionSelected,$option == tstHPMissionGuideText1Ruthless,FireAll tstHPMissionGuideText2,,,1
+tstHPMissionGuideText1Cynic,DialogOptionSelected,$option == tstHPMissionGuideText1Neutral,"FireAll tstHPMissionGuideText2
+$player.ethosCynical++",,,1
+tstHPMissionGuideText1Luddic,DialogOptionSelected,$option == tstHPMissionGuideText1Luddic,"FireAll tstHPMissionGuideText2
+$player.luddicAttitudeFaithful++","$name gives a slightly nervous laugh. ""Well, professionally I can't comment, but given the fate of much of the original Heliopause survey corps...""",,1
+tstHPMissionGuideText2,tstHPMissionGuideText2,,,"""Anyway, normally the salvage would be shipped to the nearest colony for reuse, the ships that found the sector becoming its physical foundations. A very satisfying metaphor!""
+Rooting through the detritus on $hisOrHer desk, $name picks out a datapad and holds it up for you to view - the dense academic prose is unreadable without zooming in, but the header 'Domain Influence on the Kazeron Vernacular, by $tstHP_mGuide_historian' stands out. ""Turns out you can still see them, if you know where to look! Truly fascinating.""
+
+""As the Persean sector """,,1
+
+# $HeOrShe gestures and the view redirects, towards a dark corner. Most of the shelves have been dragged away, with a few repurposed to host a clutter of portable lamps, radiation monitors and warning tape. The subject of their focus is a large, boxy device reminiscent of a hyperwave relay.",,1
+# # tstHPMissionGuideProbeNew,TriggerAutomatedDefenses,"$customType == derelict_probe
+# $tstHP_mGuide_probe_new score:1000",SalvageDefenderInteraction,"aaa",,1
+# tstHPMissionGuideFindSurveyShip,TriggerAutomatedDefenses,"$customType == derelict_surveyship
+# $tstHP_mGuide_surveyship score:1000",SalvageDefenderInteraction,"aaa",,1
+# tstHPMissionGuideProbe,TriggerAutomatedDefenses,"$customType == derelict_probe
+# $tstHP_mGuide_probe_ghost score:1000",SalvageDefenderInteraction,"aaa",,1
+# tstHPMissionPinnacleFleetFind,BeginFleetEncounter,"$tstHP_mGuide_probe_flag score:1000
 # !$foundFleet",$fidpi_addContinue = true 0,"After hours of tedious tuning and retuning, your sensor officer eventually brings the prototype into focus ""$PlayerSirOrMadam, we're seeing some unusual readings around the vessel. Lots of broad-spectrum EM noise, but also neutrino spikes that resemble reactor flux, and it looks like the storm dampner is still running.""
 #
 # There is a quiet pause, as your bridge crew search their brains for possible reasons that a nearly 200-year-old derelict could still have an active reactor.
 #
 # Your tech officer volunteers. ""It's speculation, but if the signal's coupling between the storm's phase-space component and the ship's coils, it could be running them in reverse - inducing a charge in the coils that feeds back into the reactor, like a kind of phase-space dynamo. Fascinating if that's happened! Though, uh, it wouldn't explain the dampner. $PlayerSirOrMadam.""",,1
-# tstHPMissionPinnacleFleetFind1,BeginFleetEncounter2,"$tstHP_mPinnacle_fleet score:1000
-# !$foundFleet","unset $global.tstHP_mPinnacle_stage_FIND
-# $global.tstHP_mPinnacle_stage_FIGHT = true
-# Call $global.tstHP_mPinnacle_ref fixFlagship
-# Call $global.tstHP_mPinnacle_ref updateStage
-# $foundFleet = true 1","As you approach, tactical issues their report. A few other derelicts drift in the bubble of calm hyperspace around the prototype, showing unusual high-energy signals. False-colour visualisations on the viewscreen shows an eerie glow surrounding them.
-#
-# It could be residual charge from the storm, or it could be a trap. Without approaching, there is no way to find out.",,1
-# tstHPMissionPinnacleFleetFight,BeginFleetEncounter,"$tstHP_mPinnacle_fleet score:1000
-# $foundFleet",,"The prototype vessel is still there, along with the flotsam of derelicts surrounding it. All still show unusual energy readings, with too much sensor noise to make them out in more detail from this distance.",,1
-# tstHPMissionPinnacleFleetDefeated,tstHPMissionPinnacleFleetDefeated,,"unset $global.tstHP_mPinnacle_stage_FIGHT
-# $global.tstHP_mPinnacle_stage_RECOVER = true
-# Call $global.tstHP_mPinnacle_ref updateStage
-# $foundWreck = true","After the final derelict ship sparks its last, there is a short but tense wait, before your sensors officer confirms EM noise has returned to background levels.",tstHPMissionPinnacleFleetDefeated1:Continue,1
-# # ---------------- Stage 3: Fought the fleet, recovering ----------------,,,,,
-# tstHPMissionPinnacleFleetDefeated1,DialogOptionSelected,$option == tstHPMissionPinnacleFleetDefeated1,FireBest OpenInteractionDialog,,,1
-# tstHPMissionPinnacleRecover,ShowSalvageEntityDetails,"$tstHP_pinnacle_mk1_Prototype score:1000
-# $customType == wreck",ShowDefaultVisual,"This time, the prototype is quiet.",,1
-# tstHPMissionPinnacleRecoverSpecialReturn,CheckSalvageSpecial,"$tstHP_pinnacle_mk1_Prototype score:1000
-# $customType == wreck
-# $salvageSpecialData != null
-# $doneExplore",,"Thankfully, the ship is still quiet. No anomalous EM emissions are detected.""",,1
-# tstHPMissionPinnacleRecoverSpecialFirst,CheckSalvageSpecial,"$tstHP_pinnacle_mk1_Prototype score:1000
-# $customType == wreck
-# $salvageSpecialData != null
-# !$doneExplore","FireAll tstHPMissionPinnacleLuddOpts
-# !$doneExplore","Your operations chief presents you with their plan of approach. A quick scan reveals that in addition to the standard range of plasma cutters, vac-foam guns and portable shields, the equipment section includes several copies of the Book of Ludd.
-#
-# ""$PlayerSirOrMadam. It's spacer supersition, but... some of the salvors are convinced that the target was a 'ghost ship'. The deviation from protocol is worth it for the morale benefit.""",,1
-# tstHPMissionPinnacleLuddNo,tstHPMissionPinnacleLuddOpts,,,,"tstHPMissionPinnacleLuddNo1:""No, now is not the time for supersition.""",1
-# tstHPMissionPinnacleLuddNo1,DialogOptionSelected,$option == tstHPMissionPinnacleLuddNo1,"$player.luddicAttitudeCynical++
-# FireBest tstHPMissionPinnacleSalvage","Your ops chief keeps a stony face. ""As you say, $playerSirOrMadam.""
-#
-# Hazard pay for the mission will probably need to be increased. It is the the principle that is more important.",,1
-# tstHPMissionPinnacleLuddYes,tstHPMissionPinnacleLuddOpts,,,,"tstHPMissionPinnacleLuddYes1:""That seems reasonable. Approved.""",1
-# tstHPMissionPinnacleLuddYes1,DialogOptionSelected,$option == tstHPMissionPinnacleLuddYes1,"$player.luddicAttitudeAgnostic++
-# FireBest tstHPMissionPinnacleSalvage","""$PlayerSirOrMadam."" Your ops chief gives a quick salute and heads off to finalise the preparations.",,1
-# tstHPMissionPinnacleLuddPriest,tstHPMissionPinnacleLuddOpts,$would_have_priest,,,"tstHPMissionPinnacleLuddPriest1:""Let's go further. Send a priest too.""",1
-# tstHPMissionPinnacleLuddPriestBlocked,tstHPMissionPinnacleLuddOpts,!$would_have_priest,"SetEnabled tstHPMissionPinnacleLuddPriest1 false
-# SetTooltip tstHPMissionPinnacleLuddPriest1 ""You have no (open) Luddic priests in your fleet.""",,"tstHPMissionPinnacleLuddPriest1:""Let's go further. Send a priest too.""",1
-# tstHPMissionPinnacleLuddPriest1,DialogOptionSelected,$option == tstHPMissionPinnacleLuddPriest1,"$player.luddicAttitudeFaithful++
-# FireBest tstHPMissionPinnacleSalvage","Your ops chief appears relieved. ""Aye, $playerSirOrMadam. We'll have someone who knows how to give a sermon in vac, they should help steady nerves.""",,1
-# tstHPMissionPinnacleSalvage,tstHPMissionPinnacleSalvage,,,"The shuttles head out, and reports arrive not long after. The ship is a wreck, but in surprisingly good shape for almost 200 years of drifting in hyperspace without a drive field. Structural damage is minimal, but radiation has bleached every surface visible through an open window or hull tear, leaving stark white patches clicking rad-hot.
-#
-# All escape pods present, all shuttles accounted for. No bodies are reported, but almost all organic material has perished under the intense radiation flux. It is impossible to tell whether the fine dust kicked up by the salvor's footsteps was once furnishings, or crew.",tstHPMissionPinnacleSalvage1:Continue,1
-# tstHPMissionPinnacleSalvage1,DialogOptionSelected,$option == tstHPMissionPinnacleSalvage1,"$recordingLoops=0
-# FireAll tstHPMissionPinnacleLoopOptions","After the vessel is confirmed safe repair teams arrive to replace the salvors, returning with the bulky, radiation-shielded black box. After an unusually long wait, you debrief the results.
-#
-# ""As expected, everything else was fried. But..."" your ops chief pauses, ""...the contents are odd. Like an alpha core's idea of a joke.""
-#
-# A recording is forwarded to your personal screen. A grainy view from the bridge's backup camera, the crew in position as the hyperspace storm signals sound. Warnings indicate a strike has been attracted, and is imminent; the captain confidently gives the order to dive to phase space to avoid it, and there is a brief white-out.
-#
-# When the image returns, the bridge is empty.
-#
-# ""That's the latest recording. There's more, although...""",,1
-# tstHPMissionPinnacleLoopRandomStop,DialogOptionSelected,"$option == tstHPMissionPinnacleLoopNext
-# $recordingLoops >= 5 score:1000",,"You snap back into awareness as your ops chief shakes your shoulder. ""$PlayerSirOrMadam?""",tstHPMissionPinnacleLoopContinue:Continue,1
-# tstHPMissionPinnacleLoopNextStop,DialogOptionSelected,"$option == tstHPMissionPinnacleLoopRandom
-# $recordingLoops >= 5 score:1000",,"You snap back into awareness as your ops chief shakes your shoulder. ""$PlayerSirOrMadam?""",tstHPMissionPinnacleLoopContinue:Continue,1
-# tstHPMissionPinnacleLoopNext,DialogOptionSelected,"$option == tstHPMissionPinnacleLoopNext
-# $recordingLoops < 5","FireBest tstHPMissionPinnacleLoopEntry
-# FireAll tstHPMissionPinnacleLoopOptions",,,1
-# tstHPMissionPinnacleLoopRandom,DialogOptionSelected,"$option == tstHPMissionPinnacleLoopRandom
-# $recordingLoops < 5","FireBest tstHPMissionPinnacleLoopEntry
-# FireAll tstHPMissionPinnacleLoopOptions",,,1
-# tstHPMissionPinnacleLoopOptionsNext,tstHPMissionPinnacleLoopOptions,,,,"tstHPMissionPinnacleLoopNext:Check the next recording
-# tstHPMissionPinnacleLoopRandom:Check a random recording",1
-# tstHPMissionPinnacleLoopOptionsContinue,tstHPMissionPinnacleLoopOptions,$recordingLoops > 0,,,tstHPMissionPinnacleLoopContinue:Continue,1
-# tstHPMissionPinnacleLoopEntry1,tstHPMissionPinnacleLoopEntry,,$recordingLoops++,"Another grainy video of the bridge of the prototype. All the same crew are present, but at different stations, wearing different uniforms. One thing is the same; the sequence of events. A warning, a dive, then an empty bridge.
-# OR
-# This recording is similar to the first. Though the snow of radiation obscures details, it seems to be same crew, though wearing a different set of uniforms, in different positions. Once again, the strike warning flares on the viewscreen, the phase coils engage, and after the whiteout nobody remains.
-# OR
-# Once again, you see the ship's bridge. The crew stand at their stations, mid-storm, though different ones from the last recording. Their uniforms are distinctly different. The one thing that remains the same is the sequence of events; an alert, a confident dive to phase-space, then nothing.",,1
-# tstHPMissionPinnacleLoopContinue,DialogOptionSelected,$option == tstHPMissionPinnacleLoopContinue,"$doneExplore = true 1
-# SalvageSpecialInteraction","""Disconcerting, isn't it?"" ventures your technology officer. ""It's all there is. Overwritten all the black-box storage, down to the drivers. It could be a weaponised cognitohazard? Set as a trap by Tri-Tachyon, perhaps? Illegal under Domain law, but so were AI warfleets.""
-#
-# Heliopause will be disappointed by the lack of data, but the recording from your encounter with the prototype should more than make that up. All that remains is to make it spaceworthy for the return trip.",,1
-# tstHPMissionPinnacleSalvageFinished,PostShipRecoverySpecial,"$tstHP_pinnacle_mk1_Prototype
-# $global.tstHP_mPinnacle_inProgress","unset $global.tstHP_mPinnacle_stage_RECOVER
-# $global.tstHP_mPinnacle_stage_RETURN = true
-# unset $foundWreck
-# $doneExplore = true 1
-# Call $global.tstHP_mPinnacle_ref updateStage","The prototype Pinnacle has been patched up, ready for return to Heliopause Innovations.",,1
-# # ---------------- Stage 4: Recovered the fleet, returning ----------------,,,,,
-# tstHPMissionPinnacleReturn,PickGreeting,"$id == tstHP_heliopause_ceo score:2000
-# $global.tstHP_mPinnacle_stage_RETURN","ShowPersonVisual
-# FireAll tstHPMissionPinnacleNews","After a short delay, your comms officer informs you the call is ready to connect, and $name springs onto the viewscreen.
-#
-# ""Ah, you're back! Marvellous, marvellous. How was your jaunt to the depths of hyperspace?""",,1
-# tstHPMissionPinnacleNewsGood,tstHPMissionPinnacleNews,!$newsGood,,,tstHPMissionPinnacleNewsGood1:Give $himOrHer the good news,1
-# tstHPMissionPinnacleNewsGood1,DialogOptionSelected,$option == tstHPMissionPinnacleNewsGood1,"RemoveOption tstHPMissionPinnacleNewsGood1
-# $newsGood = true 1
-# FireAll tstHPMissionPinnacleNews","You forward engineering's report on the salvaged ship. Structural damage is minimal, and almost all systems have been fully repaired. After a short stay in dry dock, the ship could be as good as new.",,1
-# tstHPMissionPinnacleNewsBad,tstHPMissionPinnacleNews,!$newsBad,,,tstHPMissionPinnacleNewsBad1:Give $himOrHer the bad news,1
-# tstHPMissionPinnacleNewsBad1,DialogOptionSelected,$option == tstHPMissionPinnacleNewsBad1,"RemoveOption tstHPMissionPinnacleNewsBad1
-# $newsBad = true 1
-# FireAll tstHPMissionPinnacleNews","You forward your copy of the black-box data archives. $personFirstName eagerly opens up the bridge logs, and you can see them focus intently on a holoscreen, before switching to an expression of confusion and playing the next log. Then the next.
-#
-# A polite cough jolts them out of the loop.
-#
-# ""Ah. Rather unsettling for a practical joke, I suppose. I must say, this isn't exactly what we were hoping for, but I suppose R&D will see if they can do anything with the physical black box. A shame, though - imagine what we could have done with all that data!""",,1
-# tstHPMissionPinnacleNewsOdd,tstHPMissionPinnacleNews,"$newsBad
-# $newsGood","unset $newsBad
-# unset $newsGood",,tstHPMissionPinnacleNewsOdd1:Continue,1
-# tstHPMissionPinnacleNewsOdd1,DialogOptionSelected,$option == tstHPMissionPinnacleNewsOdd1,,"You recount your interaction with the electromagnetic phenomena surrounding the prototype, and forward the sensor readings and combat logs. $personFirstName's surprise and disappointment from earlier quickly turns into a wide-eyed fascination.
-#
-# ""Incredible! A truly fascinating account, and such rigorous data gathering. R&D will be positively giddy with this discovery. Please, do give my thanks to the relevant crew!""
-#
-# You see $himOrHer wrestle to contain $hisOrHer excitement and display an appropriate level of contrition. ""Though, ahem, I must also congratulate your cool head in such unprecedented circumstances. I must admit, my predecessors records didn't quite cover the, ah, complications of the prototype fully. Rest assured, we will vet any future tasks with a bit more vigor!""
-#
-# ""In any case, your help here has been invaluable, and well-deserving of your compensation.""",tstHPMissionPinnacleReward:Continue,1
-# tstHPMissionPinnacleReward,DialogOptionSelected,$option == tstHPMissionPinnacleReward,"unset $global.tst_mPinnacle_stage_RETURN
-# $global.tstHP_mPinnacle_stage_COMPLETED = true
-# Call $global.tstHP_mPinnacle_ref updateStage
-# AddTextSmall ""Received updated Pinnacle Mk 1 Storm Dampner algorithms"" highlight","As $personFirstName begins processing the transfer, $heOrShe starts. ""Aha! Of course, the matter of the prototype itself. You may be pleased to learn we uncovered the last set of refinements to the dampner algorithm in the archives, that were never rolled out as all prototypes had been lost. I'll have R&D install them for you. By all means, please keep hold of the prototype and put it to good use collecting data - after all, you are clearly more prepared than most for any, ah, teething troubles that might pop up.""
-#
-# Your business concluded, $personFirstName signs off.",cutCommLink:Close the comm link,1
 # ,,,,,,
-# # ================ Mission 2: Gather data using the Prototype Holiday ================,,,,,,
+# ================ Encountering Drones with Guide in fleet ================,,,,,,
+tstHPExplorariumTransponderProbe,DerelictPrintExtraInfo,"$customType == derelict_probe
+tstHP_Heliopause hasExplorariumTransponder score:1000","tstHP_Heliopause setExplorariumTransponderSalvage","Thanks to your Explorarium transponder codes, the ship's defenses appear inactive. Your $shipOrFleet will be able to approach and salvage any defenders without a fight.",,1
+tstHPExplorariumTransponderSurveyShip,DerelictPrintExtraInfo,"$customType == derelict_survey_ship
+tstHP_Heliopause hasExplorariumTransponder score:1000","tstHP_Heliopause setExplorariumTransponderSalvage","Thanks to your Explorarium transponder codes, the ship's defenses appear inactive. Your $shipOrFleet will be able to approach and salvage any defenders without a fight.",,1
 # ================ Comms with possessed ships ================,,,,,,
 tstHPFactionPossessedComms,OpenCommLink,$faction.id == tstHP_possessed_faction score:1000,EndConversation,"Your comms officer bravely attempts to wrestle a signal out of the broad-spectrum EM emissions from the derelicts, but is eventually forced to admit defeat.
 

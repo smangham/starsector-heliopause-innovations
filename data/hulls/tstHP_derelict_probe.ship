@@ -16,15 +16,19 @@
     ],
     "shieldRadius": 210,
     "viewOffset": 0,
+    "builtInMods": [
+        "automated",
+        "rugged",
+        "hiressensors",
+    ],
     "builtInWings": [
         "tstHP_derelict_picket_drone_wing",
         "tstHP_derelict_sentry_drone_wing",
-        "tstHP_derelict_sentry_drone_wing"
+        "tstHP_derelict_sentry_drone_wing",
     ],
-    "builtInMods": [
-        "automated",
-        "rugged"
-    ],
+    "builtInWeapons": {
+        "WS 004": "tstHP_comm_array_system",
+    },
     "weaponSlots": [
         {
             "id": "WS 000",
@@ -68,6 +72,17 @@
             "angle": 90,
             "locations": [
                       17,     36.5
+            ]
+        },
+        {
+            "id": "WS 004",
+            "size": "SMALL",
+            "type": "SYSTEM",
+            "mount": "HIDDEN",
+            "arc": 360,
+            "angle": 0,
+            "locations": [
+                   163.5,     -3.5
             ]
         },
         {

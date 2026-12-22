@@ -2,32 +2,34 @@ package toaster.hp.campaign.rulecmd;
 
 import java.util.*;
 
-import com.fs.starfarer.UIColors;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.CoreReputationPlugin;
-import com.fs.starfarer.api.impl.campaign.GateEntityPlugin;
-import com.fs.starfarer.api.impl.campaign.ids.Items;
-import com.fs.starfarer.api.impl.campaign.ids.Strings;
-import com.fs.starfarer.api.impl.campaign.ids.Tags;
+import com.fs.starfarer.api.impl.campaign.ids.*;
 import com.fs.starfarer.api.impl.campaign.intel.misc.GateIntel;
 import com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.impl.campaign.rulecmd.FireBest;
+import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.FleetAdvanceScript;
+import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.ShipRecoverySpecial;
+import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.ShipRecoverySpecial.ShipRecoverySpecialData;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.campaign.rules.MemKeys;
+import com.fs.starfarer.api.util.WeightedRandomPicker;
 import org.apache.log4j.Logger;
-import org.jetbrains.annotations.Nullable;
-import org.magiclib.util.MagicCampaign;
 import toaster.hp.campaign.ids.Events;
+import toaster.hp.campaign.ids.HPMemFlags;
 import toaster.hp.campaign.intel.events.HeliopauseEventFactorBulk;
 import toaster.hp.campaign.intel.events.HeliopauseEventFactorUnique;
 import toaster.hp.campaign.intel.events.HeliopauseEventIntel;
+import toaster.hp.hullmods.ExplorariumTransponder;
+import toaster.hp.hullmods.GuideMk2;
 
 
 /**
@@ -65,6 +67,10 @@ public class tstHP_Heliopause extends BaseCommandPlugin {
     /// Adds an intel item for a new gate
     protected static final String CAN_ADD_GATE_INTEL = "canAddGateIntel";
     /// Checks to see if there's any gates the player doesn't know about yet
+    protected static final String SET_EXPLORARIUM_TRANSPONDER_SALVAGE = "setExplorariumTransponderSalvage";
+    /// Adds special salvage to replace the drone defenders
+    protected static final String HAS_EXPLORARIUM_TRANSPONDER = "hasExplorariumTransponder";
+    /// Can the PC's fleet salvage drones without combat?
 
     protected CampaignFleetAPI playerFleet;
     protected SectorEntityToken entity;
@@ -79,15 +85,17 @@ public class tstHP_Heliopause extends BaseCommandPlugin {
     protected PersonAPI person;
     protected FactionAPI personFaction;
 
-    protected static ArrayList<SectorEntityToken> foundGates = null;
+    protected static WeightedRandomPicker<SectorEntityToken> unknownGates = null;
+    /// List of unknown gates, recalculated each load.
+
 
     /**
      * Called when "tstHP_Heliopause" is encountered in rules.csv.
      *
      * @param ruleId    Should just be "tstHP_Heliopause".
      * @param dialog    The interaction dialog currently used.
-     * @param params    The list of parameters.
-     * @param memoryMap A map to the memory parameters are stored in.
+     * @param params    The list of parameters passed to this call.
+     * @param memoryMap The memory map for the parameters passed.
      * @return True if successful, false if not.
      */
     public boolean execute(
@@ -103,6 +111,9 @@ public class tstHP_Heliopause extends BaseCommandPlugin {
         this.textPanel = dialog.getTextPanel();
         this.playerFleet = Global.getSector().getPlayerFleet();
         this.playerCargo = playerFleet.getCargo();
+        this.entity = dialog.getInteractionTarget();
+
+        MemoryAPI entityMemory = null;
 
         switch (params.get(0).getString(memoryMap)) {
             case ADD_DATA:
@@ -115,30 +126,92 @@ public class tstHP_Heliopause extends BaseCommandPlugin {
                 );
                 return true;
 
+            case CAN_SELL_DATA:
+                // ---------------------------------------------
+                // Does the player have any survey data to sell?
+                // ---------------------------------------------
+                return playerHasSellableItems();
+
             case SELL_DATA:
+                // ------------------------------------------------
+                // Open a dialog for the player to sell survey data
+                // ------------------------------------------------
                 this.person = dialog.getInteractionTarget().getActivePerson();
                 this.personFaction = this.person.getFaction();
                 selectSellableItems();
                 return true;
 
-            case CAN_SELL_DATA:
-                return playerHasSellableItems();
-
             case CAN_ADD_GATE_INTEL:
-                return findNewGate() != null;
+                // -----------------------
+                // Do unknown gates exist?
+                // -----------------------
+                if (unknownGates == null) unknownGates = getUnknownGates();
+                return !unknownGates.isEmpty();
 
             case ADD_GATE_INTEL:
-                SectorEntityToken gateEntity = findNewGate();
-                if (gateEntity == null) {
+                // ------------------------------------------------------
+                // Create a new intel entry for a (formerly) unknown gate
+                // ------------------------------------------------------
+                if (unknownGates == null) unknownGates = getUnknownGates();
+                if (!unknownGates.isEmpty()) {
                     dialog.getTextPanel().addPara(GATE_ADD_FAILED, Misc.getHighlightColor());
                     return false;
-
-                } else {
-                    Global.getSector().getIntelManager().addIntelToTextPanel(
-                            new GateIntel(gateEntity), dialog.getTextPanel()
-                    );
-                    return true;
                 }
+                Global.getSector().getIntelManager().addIntelToTextPanel(
+                        new GateIntel(unknownGates.pickAndRemove()), dialog.getTextPanel()
+                );
+                return true;
+
+            case HAS_EXPLORARIUM_TRANSPONDER:
+                // -----------------------------------------------------
+                // Can the player disable a salvage derelict's defences?
+                // -----------------------------------------------------
+                if (!Objects.equals(entity.getCustomEntityType(), Entities.DERELICT_SURVEY_PROBE) & !Objects.equals(entity.getCustomEntityType(), Entities.DERELICT_SURVEY_SHIP)) return false;  // Only works on Explorarium probes and ships
+
+                entityMemory = entity.getMemoryWithoutUpdate();
+                log.info("Entity memory keys: "+entityMemory.getKeys());
+                log.info("'memory' keys: "+memory.getKeys());
+
+                if(!entityMemory.contains(HPMemFlags.FLEET_HAS_DEFENDERS)) return false;  // No defenders = no effect
+
+                if(!entityMemory.contains(HPMemFlags.FLEET_ALWAYS_EXPLORARIUM_TRANSPONDER)) {
+                    if (entityMemory.contains(MemFlags.SALVAGE_SPEC_ID_OVERRIDE))
+                        return false;  // Don't mess with entities with unique salvage IDs
+                    if (entityMemory.contains(MemFlags.SALVAGE_SPECIAL_DATA))
+                        return false;  // Don't mess with entities with special salvage
+                    if (entityMemory.contains(MemFlags.SALVAGE_DEFENDER_OVERRIDE))
+                        return false;  // Don't mess with entities with special defenders
+                    if (Misc.isImportantForReason(entityMemory, null))
+                        return false;  // Don't mess with important entities
+                }
+
+                return switch (entity.getCustomEntityType()) {
+                    case Entities.DERELICT_SURVEY_PROBE -> !ExplorariumTransponder.getFleetMembersWithHullmod(playerFleet.getFleetData()).isEmpty();
+                    case Entities.DERELICT_SURVEY_SHIP -> !GuideMk2.getFleetMembersWithHullmod(playerFleet.getFleetData()).isEmpty();
+                    default -> false;
+                };
+
+            case SET_EXPLORARIUM_TRANSPONDER_SALVAGE:
+                // --------------------------------------------------------------
+                // Disable a derelict's defence fleet, and assign special salvage
+                // --------------------------------------------------------------
+                entityMemory = entity.getMemoryWithoutUpdate();
+                if (entityMemory.contains(HPMemFlags.FLEET_HAS_DEFENDERS)) {
+                    CampaignFleetAPI fleet = entityMemory.getFleet(HPMemFlags.FLEET_DEFENDER_FLEET);
+                    ShipRecoverySpecialData data = new ShipRecoverySpecialData(fleet.getName());
+                    for (FleetMemberAPI member: fleet.getFleetData().getMembersListCopy()) {
+                        data.addShip(
+                                new ShipRecoverySpecial.PerShipData(
+                                        member.getVariant().getHullVariantId(),
+                                        ShipRecoverySpecial.ShipCondition.BATTERED
+                                )
+                        );
+                    }
+                    Misc.setSalvageSpecial(entity, data);
+                    entityMemory.unset(HPMemFlags.FLEET_DEFENDER_FLEET);
+                    entity.removeScriptsOfClass(FleetAdvanceScript.class);
+                }
+                return true;
 
             default:
                 this.textPanel.addPara(
@@ -149,26 +222,40 @@ public class tstHP_Heliopause extends BaseCommandPlugin {
     }
 
     /**
-     * Finds a gate in an unexplored procgen system they player doesn't yet know about.
+     * Finds which gates the player hasn't yet got intel on.
      *
-     * @return The gate, or null if there are no gates to find.
+     * @return A fresh picker of unknown gates.
      */
-    @Nullable protected SectorEntityToken findNewGate() {
-        ArrayList<SectorEntityToken> listGatesFound = new ArrayList<>();
-        for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(GateIntel.class)) {
-            listGatesFound.add(((GateIntel)intel).getGate());
-        }
-
-        SectorEntityToken gateEntity;
-        for (StarSystemAPI system: Global.getSector().getStarSystems()) {
-            if (!system.isEnteredByPlayer()) continue;
-            if (!system.isProcgen()) continue;
-            if (!system.getEntitiesWithTag(Tags.GATE).isEmpty()) {
-                gateEntity = system.getEntitiesWithTag(Tags.GATE).get(0);
-                if (!listGatesFound.contains(gateEntity)) return gateEntity;
+    protected static WeightedRandomPicker<SectorEntityToken> getUnknownGates() {
+        // Debug - adds an unknown gate to a system
+        for (StarSystemAPI system : Global.getSector().getStarSystems()) {
+            if (system.isProcgen() && system.getEntitiesWithTag(Tags.GATE).isEmpty()) {
+                SectorEntityToken target = system.addCustomEntity(null, null, Entities.INACTIVE_GATE, null);
+                break;
             }
         }
-        return null;
+
+        WeightedRandomPicker<SectorEntityToken> unknownGates = new WeightedRandomPicker<SectorEntityToken>();
+        // Search every non-core system for gates
+        for (StarSystemAPI system: Global.getSector().getStarSystems()) {
+//            if (!system.isEnteredByPlayer()) continue;
+            if (!system.isProcgen()) continue;
+            if (!system.getEntitiesWithTag(Tags.GATE).isEmpty()) {
+                // If there is one in the system, add it to the list
+                unknownGates.add(system.getEntitiesWithTag(Tags.GATE).get(0));
+            }
+        }
+        // Now check the player's gate intelligence
+        for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(GateIntel.class)) {
+            try {
+                // And remove all the gates they know about
+                unknownGates.remove(((GateIntel)intel).getGate());
+            } catch (Exception e) {
+                // This is probably too Pythonic, but pickers have no 'is this in'
+                continue;
+            }
+        }
+        return unknownGates;
     }
 
     /**

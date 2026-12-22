@@ -11,4 +11,5 @@ public class HPTags {
     public static final String DRONE_TELEOPERATOR_SMOD = "tstHP_drone_teleoperator_smod";
     public static final String DERELICT = "derelict";
     public static final String HYPERSPACE_STORM_STRIKE_IMMUNE_FLAG = "tstHP_hyperspace_storm_strike_immune";
+    public static final String COMM_ARRAY = "tstHP_comm_array";
 }

@@ -2,7 +2,7 @@
   <artifact type="jar" build-on-make="true" name="Create .jar">
     <output-path>$PROJECT_DIR$/jars</output-path>
     <root id="archive" name="toaster_heliopause_innovations.jar">
-      <element id="module-output" name="starsector-intellij-template" />
+      <element id="module-output" name="Heliopause Innovations" />
     </root>
   </artifact>
 </component>

@@ -98,3 +98,8 @@ tstHP_mGuide_stage_TRAVEL,CUSTOM,"Head to {{system}} where the hyperwave signal 
 tstHP_mGuide_stage_FIND,CUSTOM,"Search the system for the missing Domain survey mothership.",Domain survey mothership,,,
 tstHP_mGuide_stage_FIGHT,CUSTOM,"Investigate the hyperspace disruption.",,,,
 tstHP_mGuide_stage_RETURN,CUSTOM,"Return to {{market}} and deliver your findings to {{person}}.",{{person}},,,
+
+# ================================ ENTITIES ================================
+tstHP_mGuide_probe,CUSTOM,"An example of one of the countless thousands of robot probe ships sent out into the galaxy by the Domain to find new resources to exploit, planets to colonize, and explore the unknown. This is a variant produced by automated motherships, and appears to be inactive.",,,,
+tstHP_mGuide_surveyship,CUSTOM,"An automated survey ship from a long-past wave of Domain exploration. Thousands of ships like this were fabricated by automated motherships as they explored the frontier. This copy appears to be inactive.",,,,
+# tstHP_derelict_mothership,CUSTOM,"One of the legendary survey motherships, the quiet automated workhorse of the Domain exploration and colonization effort. This is in essence a von Neumann probe, as the survey motherships contain autoforge capacity to manufacture a suite of smaller survey ships and the supplies required to perform its ongoing mission. This specimen is burned and battered by its centuries of service to the Domain, a drifting forgotten hulk.",,,

@@ -14,5 +14,7 @@
     <orderEntry type="library" name="Graphics" level="project" />
     <orderEntry type="library" name="starfarer_obf" level="project" />
     <orderEntry type="library" name="src" level="project" />
+    <orderEntry type="library" name="LunaLib" level="project" />
+    <orderEntry type="library" name="secretsofthefrontier" level="project" />
   </component>
 </module>

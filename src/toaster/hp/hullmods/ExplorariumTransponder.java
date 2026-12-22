@@ -9,9 +9,11 @@ import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.fleet.FleetMemberType;
+import com.fs.starfarer.api.impl.campaign.ids.Entities;
 import com.fs.starfarer.api.loading.HullModSpecAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import org.apache.log4j.Logger;
+import toaster.hp.campaign.ids.HPTags;
 import toaster.hp.campaign.ids.HullMods;
 
 import java.awt.*;
@@ -25,13 +27,20 @@ public class ExplorariumTransponder extends BaseHullMod implements HullModEffect
     private static final Logger log = Global.getLogger(ExplorariumTransponder.class);
     private static final String ID = HullMods.EXPLORARIUM_TRANSPONDER;
 
-    protected static final String DESCRIPTION_PARAMETER_0 = Global.getSettings().getString(ID, "description_parameter_0");
-
     public void init(HullModSpecAPI spec) { }
     public void advanceInCampaign(FleetMemberAPI member, float amount) { }
     public void applyEffectsToFighterSpawnedByShip(ShipAPI fighter, ShipAPI ship, String id) { }
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) { }
-    public void applyEffectsAfterShipCreation(ShipAPI ship, String id) { }
+
+    /**
+     * Tags the ship as having an S-Mod transponder, for teleoperated ships to register.
+     *
+     * @param ship  The ship that's just been created.
+     * @param id    The ID of this effect.
+     */
+    public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
+
+    }
     public void advanceInCombat(ShipAPI ship, float amount) { }
 
     // ********************************
@@ -58,7 +67,7 @@ public class ExplorariumTransponder extends BaseHullMod implements HullModEffect
      */
     public String getDescriptionParam(int index, HullSize hullSize) {
         return switch (index) {
-            case 0 -> DESCRIPTION_PARAMETER_0;
+            case 0 -> Global.getSettings().getCustomEntitySpec(Entities.DERELICT_SURVEY_PROBE).getDefaultName();
             default -> null;
         };
     }
@@ -118,39 +127,39 @@ public class ExplorariumTransponder extends BaseHullMod implements HullModEffect
     }
     // ********************************
 
-    // ********************************
-    // SMod tooltip details
-    // ********************************
-    public boolean hasSModEffect() {
-        return false;
-    }
-    public boolean hasSModEffectSection(ShipAPI.HullSize hullSize, ShipAPI ship, boolean isForModSpec) {
-        return false;
-    }
-
-    public void addSModSection(
-            TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec
-    ) { }
-
-    public void addSModSection(
-            TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width,
-            boolean isForModSpec, boolean isForBuildInList
-    ) { }
-
-    public void addSModEffectSection(
-            TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width,
-            boolean isForModSpec, boolean isForBuildInList
-    ) { }
-
-    public String getSModDescriptionParam(int index, ShipAPI.HullSize hullSize) {
-        return null;
-    }
-    public String getSModDescriptionParam(int index, ShipAPI.HullSize hullSize, ShipAPI ship) {
-        return null;
-    }
-    public boolean isSModEffectAPenalty() {
-        return false;
-    }
+//    // ********************************
+//    // SMod tooltip details
+//    // ********************************
+//    public boolean hasSModEffect() {
+//        return true;
+//    }
+//    public boolean hasSModEffectSection(ShipAPI.HullSize hullSize, ShipAPI ship, boolean isForModSpec) {
+//        return true;
+//    }
+//
+//    public void addSModSection(
+//            TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec
+//    ) { }
+//
+//    public void addSModSection(
+//            TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width,
+//            boolean isForModSpec, boolean isForBuildInList
+//    ) { }
+//
+//    public void addSModEffectSection(
+//            TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width,
+//            boolean isForModSpec, boolean isForBuildInList
+//    ) { }
+//
+//    public String getSModDescriptionParam(int index, ShipAPI.HullSize hullSize) {
+//        return null;
+//    }
+//    public String getSModDescriptionParam(int index, ShipAPI.HullSize hullSize, ShipAPI ship) {
+//        return null;
+//    }
+//    public boolean isSModEffectAPenalty() {
+//        return false;
+//    }
     // ********************************
 
     /**
@@ -164,7 +173,8 @@ public class ExplorariumTransponder extends BaseHullMod implements HullModEffect
         for (FleetMemberAPI member : fleet.getMembersListCopy()) {
             if (member.getType() != FleetMemberType.SHIP) continue;
             if (member.isMothballed()) continue;
-            member.getHullSpec().getBuiltInMods().contains(ID);
+            if (!member.getHullSpec().getBuiltInMods().contains(ID)) continue;
+            members.add(member);
         }
         return members;
     }

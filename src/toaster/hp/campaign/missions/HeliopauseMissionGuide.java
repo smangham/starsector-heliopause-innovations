@@ -4,17 +4,19 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
-import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.impl.campaign.*;
 import com.fs.starfarer.api.impl.campaign.ids.*;
+import com.fs.starfarer.api.impl.campaign.intel.bar.events.historian.HistorianData;
 import com.fs.starfarer.api.impl.campaign.missions.hub.HubMissionWithSearch;
 import com.fs.starfarer.api.impl.campaign.missions.hub.ReqMode;
+import com.fs.starfarer.api.impl.campaign.procgen.DefenderDataOverride;
 import com.fs.starfarer.api.loading.Description;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import org.apache.log4j.Logger;
+import toaster.hp.campaign.ids.HPMemFlags;
 import toaster.hp.campaign.ids.Missions;
-import toaster.hp.campaign.ids.Variants;
 
 import java.awt.*;
 import java.util.List;
@@ -28,6 +30,8 @@ import java.util.Set;
 public class HeliopauseMissionGuide extends HubMissionWithSearch {
     private static final String ID = Missions.HELIOPAUSE_MISSION_GUIDE;
     private static final Logger log =  Logger.getLogger(HeliopauseMissionGuide.class);
+    protected static final String PROBE_DESCRIPTION = ID + "_probe";
+    protected static final String SURVEYSHIP_DESCRIPTION = ID + "_surveyship";
 
     /**
      * The mission stages.
@@ -47,6 +51,7 @@ public class HeliopauseMissionGuide extends HubMissionWithSearch {
 
     protected StarSystemAPI targetSystem;  // The system the gate is in
     protected SectorEntityToken targetToken;  // The gate we're doing this around
+    protected int probeCount = 0;
 
     /**
      * Creates the event, if possible.
@@ -81,17 +86,24 @@ public class HeliopauseMissionGuide extends HubMissionWithSearch {
         this.targetSystem = targetToken.getStarSystem();
         SectorEntityToken probe1 = spawnEntity(
                 Entities.DERELICT_SURVEY_PROBE, new LocData(EntityLocationType.ORBITING_PLANET, null, this.targetSystem)
-        );
+        );  // Old probe that just happened to be here
         SectorEntityToken probe2 = spawnEntity(
                 Entities.DERELICT_SURVEY_PROBE, new LocData(EntityLocationType.HIDDEN_NOT_NEAR_STAR, null, this.targetSystem)
-        );
+        );  // New probe that the mothership created
         SectorEntityToken probe3 = spawnEntity(
                 Entities.DERELICT_SURVEY_SHIP, new LocData(EntityLocationType.UNCOMMON, null, this.targetSystem)
-        );
+        );  // New survey ship that the mothership created
         if (probe1 == null || probe2 == null || probe3 == null) return false;
-        probe1.getMemoryWithoutUpdate().set(getMissionMemKey()+"_probe_flag", true);
-        probe2.getMemoryWithoutUpdate().set(getMissionMemKey()+"_probe_flag", true);
-        probe3.getMemoryWithoutUpdate().set(getMissionMemKey()+"_probe_flag", true);
+
+        // Flag the probes so we can tell them apart for rules.csv, and so we can always use the transponder on them.
+        probe1.getMemoryWithoutUpdate().set(getMissionMemKey()+"_probe_old_flag", true);
+        probe1.getMemoryWithoutUpdate().set(HPMemFlags.FLEET_ALWAYS_EXPLORARIUM_TRANSPONDER, true);
+        probe2.getMemoryWithoutUpdate().set(getMissionMemKey()+"_probe_new_flag", true);
+        probe2.getMemoryWithoutUpdate().set(HPMemFlags.FLEET_ALWAYS_EXPLORARIUM_TRANSPONDER, true);
+        probe3.getMemoryWithoutUpdate().set(getMissionMemKey()+"_surveyship_flag", true);
+        probe3.getMemoryWithoutUpdate().set(HPMemFlags.FLEET_ALWAYS_EXPLORARIUM_TRANSPONDER, true);
+        probe2.setCustomDescriptionId(PROBE_DESCRIPTION);
+        probe3.setCustomDescriptionId(SURVEYSHIP_DESCRIPTION);
 
         setStoryMission();
         setStartingStage(Stage.TRAVEL);
@@ -141,6 +153,7 @@ public class HeliopauseMissionGuide extends HubMissionWithSearch {
         triggerSpawnEntity(Entities.DERELICT_SURVEY_SHIP, new LocData(EntityLocationType.ORBITING_PARAM, this.targetToken, this.targetSystem, false));
         triggerSetEntityFlagPermanent(getMissionMemKey()+"_probe_ghost_flag");
         triggerEntityMakeImportant(getMissionMemKey()+"_probe_ghost", Stage.FIGHT);
+        triggerSetEntityFlagPermanent(MemFlags.SALVAGE_DEFENDER_OVERRIDE, new DefenderDataOverride(Factions.DERELICT, 1.0f, 45, 90));
         endTrigger();
 
         // --------------------------------
@@ -162,32 +175,32 @@ public class HeliopauseMissionGuide extends HubMissionWithSearch {
         set(getMissionMemKey() + "_reward", Misc.getWithDGS(getCreditsReward()));
         set(getMissionMemKey() + "_creditsReward", getCreditsReward());
         set(getMissionMemKey() + "_xpReward", getXPReward());
+        set(
+            getMissionMemKey() + "_historian",
+            ((HistorianData) Global.getSector().getMemoryWithoutUpdate().get(HPMemFlags.GLOBAL_HISTORIAN_DATA)).getPerson().getNameString()
+        );
     }
 
     /**
      * Actions callable from rules.csv.
      *
-     * @param action
-     * @param ruleId
-     * @param dialog
-     * @param params
-     * @param memoryMap
-     * @return
+     * @param action        The name of the action being called.
+     * @param ruleId        The ID of the rule calling it.
+     * @param dialog        The dialogue panel open.
+     * @param params        Parameters passed to the call.
+     * @param memoryMap     Memory that represents the parameters passed.
+     * @return              True or false (usable in conditions).
      */
     @Override
     protected boolean callAction(
             String action, String ruleId, final InteractionDialogAPI dialog,
             List<Misc.Token> params, final Map<String, MemoryAPI> memoryMap
     ) {
-        if (action.equals("fixFlagship")) {
-            // Trigger spawned fleets don't keep the right
-            CampaignFleetAPI campaignFleet = getGlobalMemory().getFleet(getMissionMemKey() + "_fleet");
-            FleetMemberAPI flagship = campaignFleet.getFlagship();
-            flagship.setVariant(
-                    Global.getSettings().getVariant(Variants.PINNACLE_BOSS), true, true
-            );
-            flagship.getRepairTracker().setCR(1.0f);
-            flagship.setShipName("ISS Friedrich");
+        if (action.equals("foundProbe")) {
+            if (probeCount == 2) {
+                Global.getSector().getMemoryWithoutUpdate().set(getStageMemKey(Stage.FIGHT), true);
+            }
+            probeCount++;
             return true;
         }
         return super.callAction(action, ruleId, dialog, params, memoryMap);
@@ -314,9 +327,3 @@ public class HeliopauseMissionGuide extends HubMissionWithSearch {
         return super.getPostfixForState();
     }
 }
-
-
-
-
-
-

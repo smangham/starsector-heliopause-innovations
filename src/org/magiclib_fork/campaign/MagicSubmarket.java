@@ -227,7 +227,23 @@ public class MagicSubmarket extends BaseSubmarketPlugin {
     /// The message shown when the player tries to sell. If null, selling is fine.
 
     protected transient String proxyFactionId = null;
+
+    public static int WRAP_LENGTH = 10;
+
+    @Override
+    public String getName() {
+        String name = super.getName();
+        if (name.indexOf(' ') > WRAP_LENGTH ) {
+            return getSubmarket().getFaction().getDisplayName();
+        }
+        else {
+            return name;
+        }
+    }
+
     /// What faction to use when generating ships and weapons. If null, the faction that owns the submarket.
+
+
 
     public MagicSubmarket() {
         super();

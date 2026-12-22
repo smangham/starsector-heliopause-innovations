@@ -113,12 +113,6 @@
     "tstHP_chronosleeper_hullmod":{
         "capacity": "This ship has the capacity to hold %s crew in stasis.",
     },
-    "tstHP_explorarium_transponder_hullmod": {
-        "description_parameter_0": "survey probes",
-    },
-    "tstHP_guide_mk2_hullmod": {
-        "description_parameter_0": "survey ships",
-    },
     "abilityCommon":{
         "range": "*2000 units = 1 map grid cell",
         "slow": "*A fleet is considered slow-moving at a burn level of half that of its slowest ship.",

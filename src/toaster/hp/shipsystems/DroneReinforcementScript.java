@@ -72,11 +72,11 @@ public class DroneReinforcementScript extends DroneOverdriveScript {
 
     /**
      *
-     * @param ship  The ship to get the data for.
+     * @param other  The ship to get the data for.
      * @return      The key to find in the engine customdata.
      */
-    protected String getActiveDataKey(ShipAPI ship) {
-        return ACTIVE_DATA_KEY_ROOT + ship.getId();
+    protected String getActiveDataKey(ShipAPI other) {
+        return ACTIVE_DATA_KEY_ROOT + other.getId();
     }
 
     /**

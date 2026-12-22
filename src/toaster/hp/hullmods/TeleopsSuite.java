@@ -8,6 +8,7 @@ import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.fleet.FleetMemberType;
+import com.fs.starfarer.api.impl.hullmods.BaseLogisticsHullMod;
 import com.fs.starfarer.api.loading.HullModSpecAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import org.apache.log4j.Logger;
@@ -21,7 +22,7 @@ import java.util.List;
 /**
  * Hullmod script for Teleops Suite built-in for Guide
  */
-public class TeleopsSuite implements HullModEffect {
+public class TeleopsSuite extends BaseLogisticsHullMod implements HullModEffect {
     private static final Logger log = Global.getLogger(TeleopsSuite.class);
     private static final String ID = HullMods.TELEOPS_SUITE;
 
@@ -30,15 +31,17 @@ public class TeleopsSuite implements HullModEffect {
     public static final float FADE = 500;
     ///  Range over which teleoperations penalties fade in.
 
-    public void init(HullModSpecAPI spec) { }
-    public void advanceInCampaign(FleetMemberAPI member, float amount) { }
-    public void applyEffectsToFighterSpawnedByShip(ShipAPI fighter, ShipAPI ship, String id) { }
+//    public void init(HullModSpecAPI spec) { }
+//    public void advanceInCampaign(FleetMemberAPI member, float amount) { }
+//    public void applyEffectsToFighterSpawnedByShip(ShipAPI fighter, ShipAPI ship, String id) { }
+//    public void advanceInCombat(ShipAPI ship, float amount) { }
 
     /**
+     * Makes the player learn the Teleoperated hullmod.
      *
-     * @param hullSize
-     * @param stats
-     * @param id
+     * @param hullSize  The size of this ship.
+     * @param stats     The stats for the ship.
+     * @param id        The ID of the modifiers associated with this hullmod.
      */
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
         if(!Global.getSector().getPlayerFaction().knowsHullMod(HullMods.TELEOPERATED)) {
@@ -50,32 +53,24 @@ public class TeleopsSuite implements HullModEffect {
      * Adds the teleoperations suite tag to the ship in combat, so others can find it.
      *
      * @param ship  The ship with this hullmod.
-     * @param id    The ID of that ship.
+     * @param id    The ID of the modifiers associated with this hullmod.
      */
     public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
         ship.addTag(HPTags.DRONE_TELEOPERATOR);
+        if (ship.getVariant().getSModdedBuiltIns().contains(HullMods.TELEOPERATED)) {
+            ship.addTag(HPTags.DRONE_TELEOPERATOR_SMOD);
+        }
     }
     public void applyEffectsAfterShipCreation2ndPass(ShipAPI ship, String id) {
         ship.addTag(HPTags.DRONE_TELEOPERATOR);
+        if (ship.getVariant().getSModdedBuiltIns().contains(HullMods.TELEOPERATED)) {
+            ship.addTag(HPTags.DRONE_TELEOPERATOR_SMOD);
+        }
     }
-
-    public void advanceInCombat(ShipAPI ship, float amount) { }
 
     // ********************************
     // Tooltip details
     // ********************************
-    public float getTooltipWidth() {
-        return 412f;
-    }
-
-    public boolean shouldAddDescriptionToTooltip(ShipAPI.HullSize hullSize, ShipAPI ship, boolean isForModSpec) {
-        return true;
-    }
-
-    public void addPostDescriptionSection(
-            TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec
-    ) { }
-
     /**
      * Returns parameters for the hullmod's description.
      *
@@ -89,92 +84,22 @@ public class TeleopsSuite implements HullModEffect {
             default -> null;
         };
     }
-
-    public String getDescriptionParam(int index, HullSize hullSize, ShipAPI ship) {
-        return getDescriptionParam(index, hullSize);
-    }
-
-    public void addRequiredItemSection(
-            TooltipMakerAPI tooltip, FleetMemberAPI member, ShipVariantAPI currentVariant,
-            MarketAPI dockedAt, float width, boolean isForModSpec
-    ) { }
     // ********************************
 
 
     // ********************************
     // Refit/install options
     // ********************************
-    public boolean affectsOPCosts() {
-        return false;
-    }
-    public boolean isApplicableToShip(ShipAPI ship) {
-        return true;
-    }
-    public String getUnapplicableReason(ShipAPI ship) {
-        return null;
-    }
-    public boolean canBeAddedOrRemovedNow(ShipAPI ship, MarketAPI marketOrNull, CampaignUIAPI.CoreUITradeMode mode) {
-        return false;
-    }
-    public String getCanNotBeInstalledNowReason(
-            ShipAPI ship, MarketAPI marketOrNull, CampaignUIAPI.CoreUITradeMode mode
-    ) {
-        return null;
-    }
-    public boolean showInRefitScreenModPickerFor(ShipAPI ship) {
-        return false;
-    }
-    // ********************************
-
-    // ********************************
-    // Icon e.t.c. details
-    // ********************************
-    public Color getBorderColor() {
-        return null;
-    }
-    public Color getNameColor() {
-        return null;
-    }
-    public int getDisplaySortOrder() {
-        return 100;
-    }
-    public int getDisplayCategoryIndex() {
-        return -1;
-    }
-    // ********************************
+    @Override
+    public boolean affectsOPCosts() { return false; }
+    @Override
+    public boolean isApplicableToShip(ShipAPI ship) { return false; }
 
     // ********************************
     // SMod tooltip details
     // ********************************
-    public boolean hasSModEffect() {
-        return false;
-    }
-    public boolean hasSModEffectSection(ShipAPI.HullSize hullSize, ShipAPI ship, boolean isForModSpec) {
-        return false;
-    }
-
-    public void addSModSection(
-            TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec
-    ) { }
-
-    public void addSModSection(
-            TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width,
-            boolean isForModSpec, boolean isForBuildInList
-    ) { }
-
-    public void addSModEffectSection(
-            TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width,
-            boolean isForModSpec, boolean isForBuildInList
-    ) { }
-
     public String getSModDescriptionParam(int index, ShipAPI.HullSize hullSize) {
         return null;
-    }
-    public String getSModDescriptionParam(int index, ShipAPI.HullSize hullSize, ShipAPI ship) {
-        return null;
-    }
-    public boolean isSModEffectAPenalty() {
-        return false;
     }
     // ********************************
 

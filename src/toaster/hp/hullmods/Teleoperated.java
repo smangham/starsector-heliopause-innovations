@@ -41,8 +41,13 @@ public class Teleoperated extends BaseHullMod implements HullModEffect, HullModF
     protected static final float DP_MULT = 0.75f;
     /// How much the DP cost of the ship should be reduced by.
 
-    protected static final float INTERVALS_PER_SECOND = 2f;
-    /// The number of times per second the ship's escort status should be checked.
+    protected static final float TIME_BEFORE_INITIALISATION = 2f;
+    /// How long after deployment to look for a teleoperator. If it's done immediately on combat start, then teleoperators can't be found.
+
+    protected static final float INTERVAL_MIN = 0.9f;
+    /// The minimum length of time between checks of the ship's teleoperator.
+    protected static final float INTERVAL_MAX = 1.1f;
+    /// The maximum length of time between checks of the ship's teleoperator.
 
     protected static final String TELEOPERATED_DATA_KEY = "$" + ID + "_data_key";
     ///  The ID in which the teleoperations data is stored on each teleoperated ship's customData.
@@ -86,9 +91,7 @@ public class Teleoperated extends BaseHullMod implements HullModEffect, HullModF
      */
 	@Override
 	public String getUnapplicableReason(ShipAPI ship) {
-		if (ship != null && !ship.getHullSpec().hasTag(HPTags.DERELICT)) {
-			return INFO_UNAPPLICABLE_REASON;
-		}
+		if (ship != null && !ship.getHullSpec().hasTag(HPTags.DERELICT)) return INFO_UNAPPLICABLE_REASON;
 		return super.getUnapplicableReason(ship);
 	}
 
@@ -111,6 +114,12 @@ public class Teleoperated extends BaseHullMod implements HullModEffect, HullModF
             );
         }
     }
+
+    /**
+     * We do want to run a script on fleet sync.
+     *
+     * @return  Always true.
+     */
     @Override
     public boolean withOnFleetSync() { return true; }
 
@@ -126,6 +135,7 @@ public class Teleoperated extends BaseHullMod implements HullModEffect, HullModF
                 if (!member.getVariant().getHullMods().contains(HullMods.TELEOPERATED)) {
                     Misc.setUnremovable(member.getCaptain(), false);
                     member.setCaptain(null);
+                    member.getVariant().removeTag(Tags.TAG_AUTOMATED_NO_PENALTY);
                 }
             } else {
                 if(member.getVariant().hasHullMod(HullMods.TELEOPERATED) || member.getHullSpec().isBuiltInMod(HullMods.TELEOPERATED)) {
@@ -140,13 +150,19 @@ public class Teleoperated extends BaseHullMod implements HullModEffect, HullModF
             }
         }
     }
+
+    /**
+     * No campaign script for this.
+     *
+     * @return  Always false.
+     */
     @Override
     public boolean withAdvanceInCampaign() { return false; }
     @Override
     public void advanceInCampaign(CampaignFleetAPI fleet) {  }
 
     /**
-     * Reduces the DP cost for the ship, and (if this isn't a main menu mission) adds a dummy captain.
+     * Reduces the DP cost for the ship and removes the automated ship penalty.
      *
      * @param hullSize  Size of the ship the hullmod is on.
      * @param stats     Persistent campaign-level stats for the ship the hullmod is on.
@@ -156,10 +172,12 @@ public class Teleoperated extends BaseHullMod implements HullModEffect, HullModF
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
         super.applyEffectsBeforeShipCreation(hullSize, stats, id);
         stats.getDynamic().getMod(Stats.DEPLOYMENT_POINTS_MOD).modifyMult(id, DP_MULT);
+        stats.getVariant().addTag(Tags.TAG_AUTOMATED_NO_PENALTY);
     }
 
     /**
-     * Assigns a teleoperated ship to an operator, and sets the orders to escort them (or flee, if there's none).
+     * Assigns a teleoperated ship to an operator, and sets the orders to escort them (or flee, if there's none) plus
+     * copying over the skills if the operator is S-Modded.
      *
      * @param ship  The teleoperated ship.
      * @return      The ship operating them, if one exists.
@@ -168,7 +186,6 @@ public class Teleoperated extends BaseHullMod implements HullModEffect, HullModF
         CombatEngineAPI engine = Global.getCombatEngine();
         CombatFleetManagerAPI fleetManager = engine.getFleetManager(ship.getOwner());
         Vector2f shipLocation = ship.getLocation();
-        boolean anyOperators = false;
 
         DeployedFleetMemberAPI deployedShip = fleetManager.getDeployedFleetMember(ship);
         WeightedRandomPicker<DeployedFleetMemberAPI> pickerDeployedOperators = new WeightedRandomPicker<DeployedFleetMemberAPI>();
@@ -177,11 +194,10 @@ public class Teleoperated extends BaseHullMod implements HullModEffect, HullModF
             // Search the deployed ships to find if any can operate this drone, and if so which is closest.
             if (deployedIter.getShip().isAlive() && deployedIter.getShip().hasTag(HPTags.DRONE_TELEOPERATOR)) {
                 pickerDeployedOperators.add(deployedIter, Misc.getDistanceSq(shipLocation, deployedIter.getShip().getLocation()));
-                anyOperators = true;
             }
         }
 
-        if (anyOperators) {
+        if (!pickerDeployedOperators.isEmpty()) {
             // If there is a ship available to operate this drone
             DeployedFleetMemberAPI deployedOperator = pickerDeployedOperators.getItemWithHighestWeight();
             AssignmentInfo infoOperator = null;
@@ -199,64 +215,40 @@ public class Teleoperated extends BaseHullMod implements HullModEffect, HullModF
             }
             taskManager.giveAssignment(deployedShip, infoOperator, false);
 
+            PersonAPI captainShip = deployedShip.getShip().getCaptain();
+            captainShip.getStats().resetSkills();
+
             if (deployedOperator.getShip().getOriginalCaptain() != null) {
-                PersonAPI captainOperator =  deployedOperator.getShip().getOriginalCaptain();
-                PersonAPI captainShip = deployedShip.getShip().getCaptain();
+                PersonAPI captainOperator = deployedOperator.getShip().getOriginalCaptain();
                 switch (captainOperator.getPersonalityAPI().getId()) {
                     case Personalities.TIMID -> captainShip.setPersonality(Personalities.CAUTIOUS);
                     case Personalities.CAUTIOUS -> captainShip.setPersonality(Personalities.STEADY);
                     case Personalities.STEADY -> captainShip.setPersonality(Personalities.AGGRESSIVE);
                     default -> captainShip.setPersonality(Personalities.RECKLESS);
                 }
-//                for (SkillLevelAPI skill: deployedOperator.getShip().getCaptain().getStats().getSkillsCopy()) {
-//                    person.getStats().setSkipRefresh(false);
-//                    if (skill.getSkill().getScope() == ScopeDescription.PILOTED_SHIP) {
-////                        Map<String, StatBonus> mods = person.getStats().getDynamic().getMods();
-//                        person.getStats().setSkillLevel(skill.toString(), skill.getLevel());
-//                    }
-//                    person.getStats().setSkipRefresh(true);
-//                }
+                if (deployedOperator.getShip().hasTag(HPTags.DRONE_TELEOPERATOR_SMOD)) {
+                    for (SkillLevelAPI skill : captainOperator.getStats().getSkillsCopy()) {
+                        if (skill.getSkill().getScope() == ScopeDescription.PILOTED_SHIP) {
+                            captainShip.getStats().setSkillLevel(skill.toString(), skill.getLevel());
+                        }
+                    }
+                }
             }
             return deployedOperator.getShip();
 
         } else {
+            // There's no remaining teleoperators, so retreat the ship.
             ship.setRetreating(true, true);
             return null;
         }
     }
 
     /**
-     * Gets the closest valid teleoperator for this ship.
-     *
-     * @param ship  The ship to check nearby.
-     * @return      The teleoperator, if one exists.
-     */
-    @Nullable public static ShipAPI getClosestTeleoperatorTo(
-            ShipAPI ship, float rangeMult
-    ) {
-        float checkSize = TeleopsSuite.getRange() + TeleopsSuite.getFade() + ship.getCollisionRadius() + 300f;
-        checkSize *= rangeMult;
-
-        Misc.FindShipFilter filter = new Misc.FindShipFilter() {
-            public boolean matches(ShipAPI other) {
-                return other.hasTag(HPTags.DRONE_TELEOPERATOR);
-            }
-        };
-
-        return Misc.findClosestShipTo(
-            ship, ship.getLocation(), HullSize.FRIGATE, checkSize,
-            true, false,
-            filter
-        );
-    }
-
-    /**
      * Data stored on the teleoperations buff/debuff per ship.
      */
     public static class TeleoperatedData {
-        public IntervalUtil interval = new IntervalUtil(0.9f, 1.1f);
+        public IntervalUtil interval = new IntervalUtil(INTERVAL_MIN, INTERVAL_MAX);
         public ShipAPI shipOperator = null;
-        public float signal = 1.0f;
     }
 
     /**
@@ -271,34 +263,31 @@ public class Teleoperated extends BaseHullMod implements HullModEffect, HullModF
 	public void advanceInCombat(ShipAPI ship, float amount) {        ;
 		super.advanceInCombat(ship, amount);
 
-        if (ship.getFullTimeDeployed() < 2f) return;
+        if (ship.getFullTimeDeployed() < TIME_BEFORE_INITIALISATION) return;
 		if (!ship.isAlive()) return;
 		if (amount <= 0f) return;
 
-		CombatEngineAPI engine = Global.getCombatEngine();
-
-		String key = TELEOPERATED_DATA_KEY + "_" + ship.getId();
-        TeleoperatedData data = (TeleoperatedData) ship.getCustomData().get(key);
+        TeleoperatedData data = (TeleoperatedData) ship.getCustomData().get(TELEOPERATED_DATA_KEY);
 
 		if (data == null) {
             // If we don't yet have any data for this ship, we need to start the assignment.
 			data = new TeleoperatedData();
-			ship.setCustomData(key, data);
+			ship.setCustomData(TELEOPERATED_DATA_KEY, data);
 
             data.shipOperator = assignToTeleoperator(ship);
             if (data.shipOperator != null) {
                 ship.getFluxTracker().showOverloadFloatyIfNeeded(
-                        INFO_TELEOPERATED_BY+data.shipOperator.getName(), Misc.getHighlightColor(), 4f, true
+                        INFO_TELEOPERATED_BY+data.shipOperator.getName(), Misc.getHighlightColor(),
+                        4f, true
                 );
-            };
+            }
 		}
 
-		data.interval.advance(amount * 2f);
+		data.interval.advance(amount);
 		if (data.interval.intervalElapsed()) {
             if (!ship.isRetreating()) {
                 // This ship isn't retreating, so it needs to be escorting a valid teleoperator
-                CombatFleetManagerAPI fleetManager = engine.getFleetManager(ship.getOwner());
-                CombatTaskManagerAPI taskManager = fleetManager.getTaskManager(false);
+                CombatTaskManagerAPI taskManager = Global.getCombatEngine().getFleetManager(ship.getOwner()).getTaskManager(false);
                 AssignmentTargetAPI assignmentTarget = taskManager.getAssignmentTargetFor(ship);
 
                 if (assignmentTarget instanceof DeployedFleetMemberAPI deployedTarget) {
@@ -308,11 +297,10 @@ public class Teleoperated extends BaseHullMod implements HullModEffect, HullModF
                         data.shipOperator = assignToTeleoperator(ship);
                     }
                 } else {
+                    // It's been assigned to a different ship, so re-assign to the nearest teleoperator.
                     data.shipOperator = assignToTeleoperator(ship);
                 }
             }
 		}
 	}
-
-
 }
